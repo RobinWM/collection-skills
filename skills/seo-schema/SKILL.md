@@ -1,187 +1,57 @@
 ---
 name: seo-schema
-description: >
-  Detect, validate, and generate Schema.org structured data. JSON-LD format
-  preferred. Use when user says "schema", "structured data", "rich results",
-  "JSON-LD", or "markup".
-user-invokable: true
-argument-hint: "[url]"
+description: "Inspect, validate or draft Schema.org JSON-LD grounded in visible page facts. Use for structured data or rich-result markup requests."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Schema Markup Analysis & Generation
-## Shared Data Cache
+# Structured data
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+Page HTML or visible entity facts and the requested rich-result purpose.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-## Detection
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-1. Scan page source for JSON-LD `<script type="application/ld+json">`
-2. Check for Microdata (`itemscope`, `itemprop`)
-3. Check for RDFa (`typeof`, `property`)
-4. Always recommend JSON-LD as primary format (Google's stated preference)
+## Supporting resources
 
-## Validation
+Read only the resources needed for the selected part of this task:
 
-- Check required properties per schema type
-- Validate against Google's supported rich result types
-- Test for common errors:
-  - Missing @context
-  - Invalid @type
-  - Wrong data types
-  - Placeholder text
-  - Relative URLs (should be absolute)
-  - Invalid date formats
-- Flag deprecated types (see below)
+- [validation layers](../../references/schema-decisions.md).
+- [JSON-LD fact comparisons](../../references/dataset-contracts.md).
 
-## Schema Type Status (as of Feb 2026)
+- [schema review template](../../assets/schema-review.md).
 
-Read `references/schema-types.md` for the full list. Key rules:
+## Workflow
 
-### ACTIVE (recommend freely):
-Organization, LocalBusiness, SoftwareApplication, WebApplication, Product (with Certification markup as of April 2025), ProductGroup, Offer, Service, Article, BlogPosting, NewsArticle, Review, AggregateRating, BreadcrumbList, WebSite, WebPage, Person, ProfilePage, ContactPage, VideoObject, ImageObject, Event, JobPosting, Course, DiscussionForumPosting
+1. Extract JSON-LD, Microdata or RDFa when actual source is available. Use analyze_html.py for JSON-LD syntax and type detection, not full eligibility validation.
+2. Identify the page's real entity and open the current applicable Google feature documentation. Separate JSON syntax, Schema.org validity, Google eligibility and visible-content agreement.
+3. Check required and relevant recommended properties, graph identity, absolute URLs, date formats, price/availability currency and factual review provenance.
+4. Draft markup only from established facts. Omit unsupported optional properties. If a required fact is missing, list it or deliver a clearly labeled draft rather than fictional data.
+5. Apply current FAQ/HowTo rich-result guidance. Existing FAQPage does not need automatic removal. Ratings and reviews must be genuine, visible and eligible for the entity.
+6. Parse the output JSON when execution is available. Supply the next independent check in Google's relevant validator; do not label it passed unless it was actually run.
 
-### VIDEO & SPECIALIZED (recommend freely):
-BroadcastEvent, Clip, SeekToAction, SoftwareSourceCode
+## Deliverable
 
-See `schema/templates.json` for ready-to-use JSON-LD templates for these types.
+A validation table with separate layers, corrected or proposed JSON-LD, a visible-fact mapping and outstanding eligibility checks.
 
-> **JSON-LD and JavaScript rendering:** Per Google's December 2025 JS SEO guidance, structured data injected via JavaScript may face delayed processing. For time-sensitive markup (especially Product, Offer), include JSON-LD in the initial server-rendered HTML.
+## Boundary
 
-### RESTRICTED (only for specific sites):
-- **FAQ**: ONLY for government and healthcare authority sites (restricted Aug 2023)
+A parsed JSON-LD block does not establish rich-result eligibility, display, ranking improvement or AI citation benefit.
 
-### DEPRECATED (never recommend):
-- **HowTo**: Rich results removed September 2023
-- **SpecialAnnouncement**: Deprecated July 31, 2025
-- **CourseInfo, EstimatedSalary, LearningVideo**: Retired June 2025
-- **ClaimReview**: Retired from rich results June 2025
-- **VehicleListing**: Retired from rich results June 2025
-- **Practice Problem**: Retired from rich results late 2025
-- **Dataset**: Retired from rich results late 2025
-- **Book Actions**: Deprecated then reversed, still functional as of Feb 2026 (historical note)
-
-## Generation
-
-When generating schema for a page:
-1. Identify page type from content analysis
-2. Select appropriate schema type(s)
-3. Generate valid JSON-LD with all required + recommended properties
-4. Include only truthful, verifiable data. Use placeholders clearly marked for user to fill
-5. Validate output before presenting
-
-## Common Schema Templates
-
-### Organization
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "[Company Name]",
-  "url": "[Website URL]",
-  "logo": "[Logo URL]",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "telephone": "[Phone]",
-    "contactType": "customer service"
-  },
-  "sameAs": [
-    "[Facebook URL]",
-    "[LinkedIn URL]",
-    "[Twitter URL]"
-  ]
-}
-```
-
-### LocalBusiness
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "[Business Name]",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "[Street]",
-    "addressLocality": "[City]",
-    "addressRegion": "[State]",
-    "postalCode": "[ZIP]",
-    "addressCountry": "US"
-  },
-  "telephone": "[Phone]",
-  "openingHours": "Mo-Fr 09:00-17:00",
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "[Lat]",
-    "longitude": "[Long]"
-  }
-}
-```
-
-### Article/BlogPosting
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "[Title]",
-  "author": {
-    "@type": "Person",
-    "name": "[Author Name]"
-  },
-  "datePublished": "[YYYY-MM-DD]",
-  "dateModified": "[YYYY-MM-DD]",
-  "image": "[Image URL]",
-  "publisher": {
-    "@type": "Organization",
-    "name": "[Publisher]",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "[Logo URL]"
-    }
-  }
-}
-```
-
-## Output
-
-- `SCHEMA-REPORT.md`: detection and validation results
-- `generated-schema.json`: ready-to-use JSON-LD snippets
-
-### Validation Results
-| Schema | Type | Status | Issues |
-|--------|------|--------|--------|
-| ... | ... | ✅/⚠️/❌ | ... |
-
-### Recommendations
-- Missing schema opportunities
-- Validation fixes needed
-- Generated code for implementation
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| URL unreachable | Report connection error with status code. Suggest verifying URL and checking if the page requires authentication. |
-| No schema markup found | Report that no JSON-LD, Microdata, or RDFa was detected. Recommend appropriate schema types based on page content analysis. |
-| Invalid JSON-LD syntax | Parse and report specific syntax errors (missing brackets, trailing commas, unquoted keys). Provide corrected JSON-LD output. |
-| Deprecated schema type detected | Flag the deprecated type with its retirement date. Recommend the current replacement type or advise removal if no replacement exists. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-schema workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-schema/SKILL.md).

@@ -1,114 +1,57 @@
 ---
 name: seo-page
-description: >
-  Deep single-page SEO analysis covering on-page elements, content quality,
-  technical meta tags, schema, images, and performance. Use when user says
-  "analyze this page", "check page SEO", "single URL", "check this page",
-  "page analysis", or provides a single URL for review.
-user-invokable: true
-argument-hint: "[url]"
+description: "Inspect and improve one page for search intent, metadata, content, links and markup. Use for page-level SEO reviews."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Single Page Analysis
-## Shared Data Cache
+# Single-page SEO review
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+A page URL, supplied HTML or a draft, plus a target query if known.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-## What to Analyze
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-### On-Page SEO
-- Title tag: 50-60 characters, includes primary keyword, unique
-- Meta description: 150-160 characters, compelling, includes keyword
-- H1: exactly one, matches page intent, includes keyword
-- H2-H6: logical hierarchy (no skipped levels), descriptive
-- URL: short, descriptive, hyphenated, no parameters
-- Internal links: sufficient, relevant anchor text, no orphan pages
-- External links: to authoritative sources, reasonable count
+## Supporting resources
 
-### Content Quality
-- Word count vs page type minimums (see quality-gates.md)
-- Readability: Flesch Reading Ease score, grade level
-- Keyword density: natural (1-3%), semantic variations present
-- E-E-A-T signals: author bio, credentials, first-hand experience markers
-- Content freshness: publication date, last updated date
+Read only the resources needed for the selected part of this task:
 
-### Technical Elements
-- Canonical tag: present, self-referencing or correct
-- Meta robots: index/follow unless intentionally blocked
-- Open Graph: og:title, og:description, og:image, og:url
-- Twitter Card: twitter:card, twitter:title, twitter:description
-- Hreflang: if multi-language, correct implementation
+- [page usefulness](../../references/content-review.md).
+- [reader decision fit](../../references/sxo-method.md).
+- [page controls](../../references/technical-checks.md).
+- [schema decisions](../../references/schema-decisions.md) and [the fact-agreement helper](../../scripts/validate_structured_data.py) when JSON-LD is present.
 
-### Schema Markup
-- Detect all types (JSON-LD preferred)
-- Validate required properties
-- Identify missing opportunities
-- NEVER recommend HowTo (deprecated) or FAQ (restricted to gov/health)
+## Workflow
 
-### Images
-- Alt text: present, descriptive, includes keywords where natural
-- File size: flag >200KB (warning), >500KB (critical)
-- Format: recommend WebP/AVIF over JPEG/PNG
-- Dimensions: width/height set for CLS prevention
-- Lazy loading: loading="lazy" on below-fold images
+1. Classify the page purpose and the user task. Open the page when possible; distinguish source, rendered view and a supplied draft.
+2. Check title/description usefulness, heading hierarchy, canonical and robots observations, internal link destinations, and the page's ability to satisfy its intended task.
+3. Review first-hand detail, factual support, author or organization accountability, content freshness and missing decision information. Treat length and density as editorial diagnostics.
+4. Inspect image purpose and JSON-LD agreement with visible facts. If Python is available, use ../../scripts/analyze_html.py on a supplied snapshot for repeatable tag evidence.
+5. Separate confirmed defects from rendering or performance hypotheses. Give rewritten title/description options only from known page facts.
+6. Where edits are requested, provide a scoped draft or patch, then a validation checklist tailored to the affected page.
 
-### Core Web Vitals (reference only, not measurable from HTML alone)
-- Flag potential LCP issues (huge hero images, render-blocking resources)
-- Flag potential INP issues (heavy JS, no async/defer)
-- Flag potential CLS issues (missing image dimensions, injected content)
+## Deliverable
 
-## Output
+A page diagnosis with evidence, ordered changes, suitable metadata drafts and any requested code. Include limitations and avoid an unsupported overall score.
 
-### Page Score Card
-```
-Overall Score: XX/100
+## Boundary
 
-On-Page SEO:     XX/100  ████████░░
-Content Quality: XX/100  ██████████
-Technical:       XX/100  ███████░░░
-Schema:          XX/100  █████░░░░░
-Images:          XX/100  ████████░░
-```
+Exactly one H1 and character-count previews are clarity conventions, not evidence of penalties. Missing source content needs rendered evidence.
 
-### Issues Found
-Organized by priority: Critical -> High -> Medium -> Low
-
-### Recommendations
-Specific, actionable improvements with expected impact
-
-### Schema Suggestions
-Ready-to-use JSON-LD code for detected opportunities
-
-## DataForSEO Integration (Optional)
-
-If DataForSEO MCP tools are available, use `serp_organic_live_advanced` for real SERP positions and `backlinks_summary` for backlink data and spam scores.
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess page content. Suggest the user verify the URL and try again. |
-| Page requires authentication (401/403) | Report that the page is behind authentication. Suggest the user provide the rendered HTML directly or a publicly accessible URL. |
-| JavaScript-rendered content (empty body in HTML) | Note that key content may be rendered client-side. Analyze the available HTML and flag that results may be incomplete. Suggest using a browser-rendered snapshot if available. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-page workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-page/SKILL.md).

@@ -33,144 +33,144 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/agent-browser.git",
       "skillPath": "skills/agent-browser/SKILL.md",
-      "skillFolderHash": "82def67855a0d2aad7794207951820fa5422fdb0",
+      "skillFolderHash": "aee3afd3dd9c879a14816dd6dca77c938f8c9c10",
       "installedAt": "2026-04-02T14:08:22.876Z",
-      "updatedAt": "2026-09-01T02:12:47.762Z"
+      "updatedAt": "2026-10-30T02:53:04.812Z"
     },
     "baoyu-article-illustrator": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-article-illustrator/SKILL.md",
-      "skillFolderHash": "2f98242c53ce27cf5c55c0080702e1094f7e7174",
+      "skillFolderHash": "e92dcbe96a24027041275de615ca305c5fbccef8",
       "installedAt": "2026-04-02T14:10:08.098Z",
-      "updatedAt": "2026-08-17T08:57:10.158Z"
+      "updatedAt": "2026-11-02T03:24:55.655Z"
     },
     "baoyu-comic": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-comic/SKILL.md",
-      "skillFolderHash": "9598abff6bf4ef60530896958c43bac41987b1f9",
+      "skillFolderHash": "a5c37eedde06471b23f3487a25645f0588e85386",
       "installedAt": "2026-04-02T14:10:09.106Z",
-      "updatedAt": "2026-08-17T08:57:34.945Z"
+      "updatedAt": "2026-11-02T03:25:15.484Z"
     },
     "baoyu-compress-image": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-compress-image/SKILL.md",
-      "skillFolderHash": "20c6b0e332dd370d45859d995f1c89835270138d",
+      "skillFolderHash": "f2359d505a6bcbf86329fdd1afe4b6491d37230a",
       "installedAt": "2026-04-02T14:10:09.748Z",
-      "updatedAt": "2026-08-17T08:57:45.145Z"
+      "updatedAt": "2026-11-02T03:25:24.425Z"
     },
     "baoyu-cover-image": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-cover-image/SKILL.md",
-      "skillFolderHash": "862e966d5fe0d56f6b0ba9ef3bf63a8303848ff1",
+      "skillFolderHash": "913db8f77acb067950eedac41096b5b9053711ac",
       "installedAt": "2026-04-02T14:10:10.840Z",
-      "updatedAt": "2026-08-17T08:58:14.674Z"
+      "updatedAt": "2026-11-02T03:25:40.267Z"
     },
     "baoyu-format-markdown": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-format-markdown/SKILL.md",
-      "skillFolderHash": "4973ce35522c3ca6a3dd4238e73ac431fcac2207",
+      "skillFolderHash": "37be83e0231dc998cd763b705c657b35e9097833",
       "installedAt": "2026-04-02T14:10:13.809Z",
-      "updatedAt": "2026-08-17T08:58:28.005Z"
+      "updatedAt": "2026-11-02T03:25:52.688Z"
     },
     "baoyu-infographic": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-infographic/SKILL.md",
-      "skillFolderHash": "2fab9d3e5b9798d05e6b0ee7a156594f6b767f67",
+      "skillFolderHash": "94408e84a132227e7adbba46c6aa54cc1d93c25d",
       "installedAt": "2026-04-02T14:10:16.273Z",
-      "updatedAt": "2026-08-17T08:58:46.203Z"
+      "updatedAt": "2026-11-02T03:26:08.873Z"
     },
     "baoyu-markdown-to-html": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-markdown-to-html/SKILL.md",
-      "skillFolderHash": "441d1137bd34e485c94aebb1c4b10d92169a7d2d",
+      "skillFolderHash": "1ce0ab596031f88df78e20ddbcf8d27d5cd34ca6",
       "installedAt": "2026-04-02T14:10:17.715Z",
-      "updatedAt": "2026-08-17T08:59:07.914Z"
+      "updatedAt": "2026-11-02T03:26:20.319Z"
     },
     "baoyu-post-to-wechat": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-post-to-wechat/SKILL.md",
-      "skillFolderHash": "9bce808b49beba0d9413545ead01b1e827d262d7",
+      "skillFolderHash": "fb6775bec019aff8a40d22f74abef34244e3d049",
       "installedAt": "2026-04-02T14:10:18.540Z",
-      "updatedAt": "2026-08-17T08:59:32.999Z"
+      "updatedAt": "2026-11-02T03:26:36.910Z"
     },
     "baoyu-post-to-weibo": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-post-to-weibo/SKILL.md",
-      "skillFolderHash": "4ea5f4d08ada74e173da6be085b486c222faeac6",
+      "skillFolderHash": "aae6c5a1337a1e669e887eb1dca7e2052ebdbfdb",
       "installedAt": "2026-04-02T14:10:19.635Z",
-      "updatedAt": "2026-08-17T08:59:53.478Z"
+      "updatedAt": "2026-11-02T03:26:49.710Z"
     },
     "baoyu-post-to-x": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-post-to-x/SKILL.md",
-      "skillFolderHash": "d2ca4089645c52b8f3269cde2c16c39f26039718",
+      "skillFolderHash": "839aca27459e1efbc999fd1f68857ebd6c61bec8",
       "installedAt": "2026-04-02T14:10:20.624Z",
-      "updatedAt": "2026-08-17T09:00:10.290Z"
+      "updatedAt": "2026-11-02T03:27:03.745Z"
     },
     "baoyu-slide-deck": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-slide-deck/SKILL.md",
-      "skillFolderHash": "2cbf7307e916673daccc56e375de9cedf087991a",
+      "skillFolderHash": "59a39dfca2da54d8329bef2a2c7342676182bc18",
       "installedAt": "2026-04-02T14:10:21.674Z",
-      "updatedAt": "2026-08-17T09:00:30.273Z"
+      "updatedAt": "2026-11-02T03:27:19.494Z"
     },
     "baoyu-translate": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-translate/SKILL.md",
-      "skillFolderHash": "3df44454a23be258ddb173f30e2af4f0b70a0c52",
+      "skillFolderHash": "9465b8d306a76d778ce2237eec9e8938e504731a",
       "installedAt": "2026-04-02T14:10:22.727Z",
-      "updatedAt": "2026-08-17T09:00:43.859Z"
+      "updatedAt": "2026-11-02T03:27:34.044Z"
     },
     "baoyu-url-to-markdown": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-url-to-markdown/SKILL.md",
-      "skillFolderHash": "29608061e4ffead8c0da206a016263aeb9feb6e4",
+      "skillFolderHash": "29898c25b17b0846571ffe8cd63632c430b007de",
       "installedAt": "2026-04-02T14:10:23.918Z",
-      "updatedAt": "2026-09-28T03:31:31.170Z"
+      "updatedAt": "2026-11-02T03:27:50.449Z"
     },
     "baoyu-xhs-images": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-xhs-images/SKILL.md",
-      "skillFolderHash": "5782be46f973b5a4b556a7eea159b7f74be2ce18",
+      "skillFolderHash": "9913a82c0921a59185d727088039b747ee92ccb5",
       "installedAt": "2026-04-02T14:10:24.708Z",
-      "updatedAt": "2026-08-17T09:01:24.659Z"
+      "updatedAt": "2026-11-02T03:28:04.883Z"
     },
     "baoyu-youtube-transcript": {
       "source": "jimliu/baoyu-skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/jimliu/baoyu-skills.git",
       "skillPath": "skills/baoyu-youtube-transcript/SKILL.md",
-      "skillFolderHash": "223f52d803e2180720600d621ce0d395fad1983a",
+      "skillFolderHash": "5540a0ccb2fc6f7f617bebf311d65fb349007920",
       "installedAt": "2026-04-02T14:10:25.352Z",
-      "updatedAt": "2026-08-17T09:01:45.730Z"
+      "updatedAt": "2026-11-02T03:28:19.685Z"
     },
     "skill-creator": {
       "source": "anthropics/skills",
@@ -185,10 +185,10 @@
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-audit/SKILL.md",
-      "skillFolderHash": "56393c52cf457cb53cf3d762711a5c0cee952186",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-audit/SKILL.md",
+      "skillFolderHash": "d60ee9dfc34705932d6eb13692f6bc33be4c9b58",
       "installedAt": "2026-04-02T14:21:56.370Z",
-      "updatedAt": "2026-08-17T09:02:26.419Z"
+      "updatedAt": "2026-10-30T02:53:12.128Z"
     },
     "minimax-docx": {
       "source": "minimax-ai/skills",
@@ -303,55 +303,55 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "9862685f575c65a8247f90369951df1b3416e3d6",
+      "skillFolderHash": "0ef9fe5bc3572734fd3ae6c448fe00a30cd5dcf0",
       "pluginName": "humanizer",
       "installedAt": "2026-04-23T08:47:02.533Z",
-      "updatedAt": "2026-09-28T03:22:52.498Z"
+      "updatedAt": "2026-10-30T02:55:55.181Z"
     },
     "programmatic-seo": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
       "skillPath": "skills/programmatic-seo/SKILL.md",
-      "skillFolderHash": "afbffddf471de4fc36f31fb0e502be1d79a3cf1d",
+      "skillFolderHash": "f3f2829fef3d55b6a4e48d5cffdf6679d8994686",
       "installedAt": "2026-04-23T08:57:59.440Z",
-      "updatedAt": "2026-08-17T09:09:11.949Z"
+      "updatedAt": "2026-10-30T02:56:03.721Z"
     },
     "site-architecture": {
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/coreyhaines31/marketingskills.git",
       "skillPath": "skills/site-architecture/SKILL.md",
-      "skillFolderHash": "35e29642aec1bc03c33f560a315d325e0e61ec7e",
+      "skillFolderHash": "64066e856d3697e6033a83f3029179b2003f58b5",
       "installedAt": "2026-04-23T08:59:40.729Z",
-      "updatedAt": "2026-08-17T09:09:18.261Z"
+      "updatedAt": "2026-10-30T02:56:11.478Z"
     },
     "huashu-design": {
       "source": "alchaincyf/huashu-design",
       "sourceType": "github",
       "sourceUrl": "https://github.com/alchaincyf/huashu-design.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "0830494ecb1c117e25b313a8114fe55a6bf2b125",
+      "skillFolderHash": "9b01ee8751679724dd43d855a532944aaa2c2b59",
       "installedAt": "2026-04-23T09:05:18.754Z",
-      "updatedAt": "2026-09-28T03:23:29.820Z"
+      "updatedAt": "2026-11-02T03:29:08.311Z"
     },
     "guizang-ppt-skill": {
       "source": "op7418/guizang-ppt-skill",
       "sourceType": "github",
       "sourceUrl": "https://github.com/op7418/guizang-ppt-skill.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "c91369c449d34755d320a8b81d0734000d99d1ab",
+      "skillFolderHash": "93d21bf4a73a851907a6eb00acbf30618236667a",
       "installedAt": "2026-04-29T03:44:53.981Z",
-      "updatedAt": "2026-08-17T09:09:59.269Z"
+      "updatedAt": "2026-11-02T03:29:19.636Z"
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "skillFolderHash": "01fe78e7bc253016bfc30a3d12036bbf90f1c1bc",
+      "skillFolderHash": "1f8ac53994435e13418a083940ab7c461c8c1dd5",
       "installedAt": "2026-04-29T06:12:45.300Z",
-      "updatedAt": "2026-09-28T03:23:52.892Z"
+      "updatedAt": "2026-11-02T03:29:40.751Z"
     },
     "domain-handler": {
       "source": "RobinWM/ship-skills",
@@ -376,9 +376,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/op7418/guizang-social-card-skill.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "cf4b810fac1c73fb65a2bb31d8c9278d82cbc4c5",
+      "skillFolderHash": "64d02d435fb092d3b403455a875e842fc8f29b8b",
       "installedAt": "2026-05-28T02:25:09.769Z",
-      "updatedAt": "2026-08-17T09:10:29.504Z"
+      "updatedAt": "2026-11-02T03:29:56.595Z"
     },
     "agently-mail": {
       "source": "Tencent/AgentlyMail",
@@ -393,280 +393,244 @@
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo/SKILL.md",
-      "skillFolderHash": "a9c06034affeb432a20da9836d4525d5a8fe00e0",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo/SKILL.md",
+      "skillFolderHash": "8cbe229ba1e1b33f61b805b9f908bd48a49cf468",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:33.007Z"
+      "updatedAt": "2026-10-30T02:53:22.993Z"
     },
     "seo-backlinks": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-backlinks/SKILL.md",
-      "skillFolderHash": "c36e9f8d38f2ee017fa3aa9bacfb512ff0d2e0f0",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-backlinks/SKILL.md",
+      "skillFolderHash": "4ef1785047497082d7f1d066dc22a52715103eac",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:37.744Z"
+      "updatedAt": "2026-10-30T02:53:33.368Z"
     },
     "seo-cluster": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-cluster/SKILL.md",
-      "skillFolderHash": "b1fc8a3cb3b1ded998bebc336e33c178df3bf2c5",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-cluster/SKILL.md",
+      "skillFolderHash": "8e6dc3c75f1db48707a070f1a444a1eec90d5fa7",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:44.384Z"
+      "updatedAt": "2026-10-30T02:53:42.695Z"
     },
     "seo-competitor-pages": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-competitor-pages/SKILL.md",
-      "skillFolderHash": "84e6df8bac97d325cffb01007cf070d38c1fddc4",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-competitor-pages/SKILL.md",
+      "skillFolderHash": "7eec8afb53dc4ee069165e4e2a6ab26cff1bb775",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:49.050Z"
+      "updatedAt": "2026-10-30T02:53:49.813Z"
     },
     "seo-content": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-content/SKILL.md",
-      "skillFolderHash": "029ede40f2b0fc24c2fbd80081f836a258a28954",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-content/SKILL.md",
+      "skillFolderHash": "ccbcd45e458660b7b22ed7a66287de0f91ebbe5d",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:54.065Z"
-    },
-    "seo-dataforseo": {
-      "source": "AgriciDaniel/codex-seo",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "extensions/dataforseo/skills/seo-dataforseo/SKILL.md",
-      "skillFolderHash": "e2dfdb061fb062b8fd19dbd141f9f0dd9b7cc9b3",
-      "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:02:59.520Z"
+      "updatedAt": "2026-10-30T02:53:55.884Z"
     },
     "seo-drift": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-drift/SKILL.md",
-      "skillFolderHash": "2ca407dc00aa2ee1ef7458515ca4589cc8a5daec",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-drift/SKILL.md",
+      "skillFolderHash": "7cf36f3890ec42984d88db4380e8e3b4cc127a3f",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:07.432Z"
+      "updatedAt": "2026-10-30T02:54:03.029Z"
     },
     "seo-ecommerce": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-ecommerce/SKILL.md",
-      "skillFolderHash": "4947c652eb4c140585e0d422d206981b6375ebf5",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-ecommerce/SKILL.md",
+      "skillFolderHash": "5c8fa7d6de3901dbc8fd279fc818fef0eeeba4b0",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:14.612Z"
-    },
-    "seo-firecrawl": {
-      "source": "AgriciDaniel/codex-seo",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "extensions/firecrawl/skills/seo-firecrawl/SKILL.md",
-      "skillFolderHash": "63d0cc56dc3dc836ae612e702d2c6d965195a838",
-      "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:19.113Z"
+      "updatedAt": "2026-10-30T02:54:10.104Z"
     },
     "seo-flow": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-flow/SKILL.md",
-      "skillFolderHash": "bff18659ce6d3b762e7f3cd2262f4222ecfb059b",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-flow/SKILL.md",
+      "skillFolderHash": "822ffb6ba5aa68ce4c206045eabd599737b3d016",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:29.684Z"
+      "updatedAt": "2026-10-30T02:54:16.998Z"
     },
     "seo-geo": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-geo/SKILL.md",
-      "skillFolderHash": "c3f19658c2408c2c4c45fe465a2d7fd2eab61175",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-geo/SKILL.md",
+      "skillFolderHash": "660ed0f955ad222f620c1233a91ec774564137e8",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:38.332Z"
+      "updatedAt": "2026-10-30T02:54:24.053Z"
     },
     "seo-google": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-google/SKILL.md",
-      "skillFolderHash": "0f678e571b6a932fd14b94c20f430091f0542362",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-google/SKILL.md",
+      "skillFolderHash": "a2fd052bb0ddc62f4607ea2665d71942e9b9651c",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:45.568Z"
+      "updatedAt": "2026-10-30T02:54:30.251Z"
     },
     "seo-hreflang": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-hreflang/SKILL.md",
-      "skillFolderHash": "c9494155ea970276ecd991c524b2b53a2950d8eb",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-hreflang/SKILL.md",
+      "skillFolderHash": "b30e2516a4a7a309591474f576537b72b8485d22",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:03:55.423Z"
+      "updatedAt": "2026-10-30T02:54:42.272Z"
     },
     "seo-image-gen": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "extensions/banana/skills/seo-image-gen/SKILL.md",
-      "skillFolderHash": "8cf428a3fff4b67e26122ef69aa4e7f3fc276c6b",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-image-gen/SKILL.md",
+      "skillFolderHash": "d65301d1a0f722289256f08dcc1546b1a381c799",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:02.618Z"
+      "updatedAt": "2026-10-30T02:54:49.128Z"
     },
     "seo-images": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-images/SKILL.md",
-      "skillFolderHash": "9d5f51ede37492380b0c185e13a4edfe5f9f1b9c",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-images/SKILL.md",
+      "skillFolderHash": "9698d1a8eb0f0ec4b28ef960d6ec4b159c332f1c",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:11.398Z"
+      "updatedAt": "2026-10-30T02:54:57.125Z"
     },
     "seo-local": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-local/SKILL.md",
-      "skillFolderHash": "4fa7a5a4e74f5f3fc1ad549b54813b50269f8e1a",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-local/SKILL.md",
+      "skillFolderHash": "dadd50de5f224512b7a6037716f90ba3eae5eaee",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:18.664Z"
+      "updatedAt": "2026-10-30T02:55:02.740Z"
     },
     "seo-maps": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-maps/SKILL.md",
-      "skillFolderHash": "c72b4a07ec40ef9b1873266eac487484e799963b",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-maps/SKILL.md",
+      "skillFolderHash": "18ab0664f26beda26f90e5ce6259949e4e8beb77",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:24.709Z"
+      "updatedAt": "2026-10-30T02:55:07.498Z"
     },
     "seo-page": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-page/SKILL.md",
-      "skillFolderHash": "cf173840088f18c26fce3be90cf5ab48662d55d2",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-page/SKILL.md",
+      "skillFolderHash": "a01791bfc52881efabbf690baa822b3342583980",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:30.387Z"
-    },
-    "seo-performance": {
-      "source": "AgriciDaniel/codex-seo",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-performance/SKILL.md",
-      "skillFolderHash": "759cd3c32b2acfd5d2e4f590d05feeebf154aadd",
-      "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:36.691Z"
+      "updatedAt": "2026-10-30T02:55:14.843Z"
     },
     "seo-plan": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-plan/SKILL.md",
-      "skillFolderHash": "4720f70236d6d9906a42318c8cca53bd191a8943",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-plan/SKILL.md",
+      "skillFolderHash": "a7d2c1aede7bb0307644f987838aa426f34b77fc",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:42.608Z"
+      "updatedAt": "2026-10-30T02:55:19.626Z"
     },
     "seo-programmatic": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-programmatic/SKILL.md",
-      "skillFolderHash": "4ec15e92fd041ed7a8f3a5b06caf2517e4ce4e8c",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-programmatic/SKILL.md",
+      "skillFolderHash": "b95071f49d15a8c2f8323e19abeef7db8919112b",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:48.833Z"
+      "updatedAt": "2026-10-30T02:55:24.768Z"
     },
     "seo-schema": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-schema/SKILL.md",
-      "skillFolderHash": "f486134afeea91abf27833b1562a0ae2341f55b1",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-schema/SKILL.md",
+      "skillFolderHash": "9858e04a0ed061b435c6228c69b9c995c653d333",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:04:54.954Z"
+      "updatedAt": "2026-10-30T02:55:29.887Z"
     },
     "seo-sitemap": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-sitemap/SKILL.md",
-      "skillFolderHash": "1e9bafc5c3437692dc9c82def2da8f906f1f2b07",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-sitemap/SKILL.md",
+      "skillFolderHash": "87159d92b2e753c51512ae7f6571389723585318",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:05:00.529Z"
+      "updatedAt": "2026-10-30T02:55:34.643Z"
     },
     "seo-sxo": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-sxo/SKILL.md",
-      "skillFolderHash": "d73ff367585c806cfafefc3485e09f3772650edc",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-sxo/SKILL.md",
+      "skillFolderHash": "4857d390593aec433964c253c4f42956b48ad231",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:05:09.991Z"
+      "updatedAt": "2026-10-30T02:55:40.393Z"
     },
     "seo-technical": {
       "source": "AgriciDaniel/codex-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-technical/SKILL.md",
-      "skillFolderHash": "2f076da15a647e0392691a0f985fdbd4520ad29a",
+      "skillPath": "plugins/ai-marketing-hub-seo/skills/seo-technical/SKILL.md",
+      "skillFolderHash": "f7b250f500a415022272ffd7d719cac02e909b13",
       "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:05:15.958Z"
-    },
-    "seo-visual": {
-      "source": "AgriciDaniel/codex-seo",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/AgriciDaniel/codex-seo.git",
-      "skillPath": "skills/seo-visual/SKILL.md",
-      "skillFolderHash": "f4b9173940702904aeb13e5a51449d6fdd590ed7",
-      "installedAt": "2026-07-16T15:42:53.031Z",
-      "updatedAt": "2026-08-17T09:05:22.022Z"
+      "updatedAt": "2026-10-30T02:55:46.674Z"
     },
     "seo-ahrefs": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/claude-seo.git",
       "skillPath": "extensions/ahrefs/skills/seo-ahrefs/SKILL.md",
-      "skillFolderHash": "eb440e027f12c815d0f4e55dba420f315bebb6c1",
+      "skillFolderHash": "ce78fd6f9412df5fa7c03216e185b441ed977dd2",
       "installedAt": "2026-07-17T06:27:45.476Z",
-      "updatedAt": "2026-09-28T03:24:06.381Z"
+      "updatedAt": "2026-10-30T02:58:03.584Z"
     },
     "seo-bing": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/claude-seo.git",
       "skillPath": "extensions/bing-webmaster/skills/seo-bing/SKILL.md",
-      "skillFolderHash": "36039f0af925472f8f1160f7e96b4ad9cd1ae0c3",
+      "skillFolderHash": "d434e3784cfac9c9231e0231ba75479e4171f5ea",
       "installedAt": "2026-07-17T06:27:45.476Z",
-      "updatedAt": "2026-09-28T03:24:16.230Z"
+      "updatedAt": "2026-10-30T02:58:09.659Z"
     },
     "seo-profound": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/claude-seo.git",
       "skillPath": "extensions/profound/skills/seo-profound/SKILL.md",
-      "skillFolderHash": "b79897e131a246fd435f0e5e58f06f37fa50c028",
+      "skillFolderHash": "ccbdef2776e1c08a3dbba767cd7c6468631d9437",
       "installedAt": "2026-07-17T06:27:45.476Z",
-      "updatedAt": "2026-09-28T03:24:25.207Z"
+      "updatedAt": "2026-10-30T02:58:16.129Z"
     },
     "seo-seranking": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/claude-seo.git",
       "skillPath": "extensions/seranking/skills/seo-seranking/SKILL.md",
-      "skillFolderHash": "24caaef601447321372a867cefd6bc05236760bf",
+      "skillFolderHash": "ad305396003c364cb325cd9e5f33de812183a7b7",
       "installedAt": "2026-07-17T06:27:45.476Z",
-      "updatedAt": "2026-09-28T03:24:34.917Z"
+      "updatedAt": "2026-10-30T02:58:22.405Z"
     },
     "seo-unlighthouse": {
       "source": "AgriciDaniel/claude-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/AgriciDaniel/claude-seo.git",
       "skillPath": "extensions/unlighthouse/skills/seo-unlighthouse/SKILL.md",
-      "skillFolderHash": "b55e612e24d16d2644fee95b67d18172635a89d0",
+      "skillFolderHash": "8c95c5c54357b68256984ab628e7f373d56ee892",
       "installedAt": "2026-07-17T06:27:45.476Z",
-      "updatedAt": "2026-09-28T03:24:43.619Z"
+      "updatedAt": "2026-10-30T02:58:28.829Z"
     },
     "competitive-landscape": {
       "source": "every-app/open-seo",
@@ -700,9 +664,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/every-app/open-seo.git",
       "skillPath": ".agents/skills/keyword-research/SKILL.md",
-      "skillFolderHash": "0772cf252cff0183543cbf65a88e94431c5ef323",
+      "skillFolderHash": "7f5a95d78e42d6b6f8a4432eec21f5ee2a153fd6",
       "installedAt": "2026-08-17T06:17:08.335Z",
-      "updatedAt": "2026-09-28T03:25:36.954Z"
+      "updatedAt": "2026-10-30T02:58:41.224Z"
     },
     "link-prospecting": {
       "source": "every-app/open-seo",
@@ -718,18 +682,18 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/every-app/open-seo.git",
       "skillPath": ".agents/skills/seo-coach/SKILL.md",
-      "skillFolderHash": "f5be3d11a788c39d5416abf8e34d99a18b0bcb15",
+      "skillFolderHash": "e425a963bbb5c8e503a66add8c6271d3bb612f1d",
       "installedAt": "2026-08-17T06:17:08.338Z",
-      "updatedAt": "2026-09-28T03:26:01.194Z"
+      "updatedAt": "2026-10-30T02:58:52.378Z"
     },
     "seo-project-setup": {
       "source": "every-app/open-seo",
       "sourceType": "github",
       "sourceUrl": "https://github.com/every-app/open-seo.git",
       "skillPath": ".agents/skills/seo-project-setup/SKILL.md",
-      "skillFolderHash": "9f5638f6d35ae520666a6c0868b9ebc4dfd31f2a",
+      "skillFolderHash": "23e6607dab5ab29f1c9e910e40374b00d982d3d7",
       "installedAt": "2026-08-17T06:17:08.339Z",
-      "updatedAt": "2026-09-28T03:26:15.948Z"
+      "updatedAt": "2026-10-30T02:59:07.998Z"
     },
     "simple-issue-description": {
       "source": "every-app/open-seo",
@@ -755,9 +719,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/Egonex-AI/Understand-Anything.git",
       "skillPath": "understand-anything-plugin/skills/understand/SKILL.md",
-      "skillFolderHash": "ba1531e0a35466deb7990f28b00feded4d21ed91",
+      "skillFolderHash": "2b11403e4ed2cf6e8ffd020e612ca7ae315826b6",
       "installedAt": "2026-08-29T01:18:47.357Z",
-      "updatedAt": "2026-09-28T03:26:38.169Z"
+      "updatedAt": "2026-10-30T02:59:24.207Z"
     },
     "understand-chat": {
       "source": "Egonex-AI/Understand-Anything",
@@ -836,10 +800,63 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/citrolabs/ego-lite.git",
       "skillPath": "skills/ego-browser/SKILL.md",
-      "skillFolderHash": "de51555db49c45d5491939b0e7485b832a03c902",
-      "pluginName": "browser-skills",
+      "skillFolderHash": "1f8b5caa5e43f6ced5c41faf0e25eeadb56ae3dd",
       "installedAt": "2026-09-28T03:43:32.256Z",
-      "updatedAt": "2026-09-28T03:43:32.256Z"
+      "updatedAt": "2026-10-30T02:59:34.129Z"
+    },
+    "baoyu-design": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": "archive/baoyu-design/SKILL.md",
+      "skillFolderHash": "13796cc84510712e7561d88977156a8a216edae2",
+      "installedAt": "2026-10-30T02:51:44.982Z",
+      "updatedAt": "2026-11-02T03:30:30.159Z"
+    },
+    "claude-dashboard": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": "skills/claude-dashboard/SKILL.md",
+      "skillFolderHash": "3f9023e34f45361d08cc46d0b5d3736fe3178732",
+      "installedAt": "2026-10-30T02:51:44.986Z",
+      "updatedAt": "2026-11-02T03:30:46.932Z"
+    },
+    "claude-design": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": "skills/claude-design/SKILL.md",
+      "skillFolderHash": "71d434dff1649953bf9865acaf04564441ec4d58",
+      "installedAt": "2026-10-30T02:51:44.987Z",
+      "updatedAt": "2026-11-02T03:31:00.731Z"
+    },
+    "claude-design-system": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": "skills/claude-design-system/SKILL.md",
+      "skillFolderHash": "cc90035b59b7914eb083bfcafdca219ba1d33dc1",
+      "installedAt": "2026-10-30T02:51:44.988Z",
+      "updatedAt": "2026-11-02T03:31:13.638Z"
+    },
+    "claude-slides": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": "skills/claude-slides/SKILL.md",
+      "skillFolderHash": "3417068c4609f27d395353fce285b6fe135f8998",
+      "installedAt": "2026-10-30T02:51:44.989Z",
+      "updatedAt": "2026-11-02T03:31:34.281Z"
+    },
+    "release-skills": {
+      "source": "JimLiu/baoyu-design",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JimLiu/baoyu-design.git",
+      "skillPath": ".claude/skills/release-skills/SKILL.md",
+      "skillFolderHash": "97438b3170eb850ba3a92de132d6866616cf338e",
+      "installedAt": "2026-10-30T02:51:44.991Z",
+      "updatedAt": "2026-10-30T02:51:44.991Z"
     }
   },
   "dismissed": {
@@ -851,11 +868,13 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
     "kilo",
     "kimi-code-cli",
     "opencode",
+    "pi",
     "warp",
     "zed"
   ]

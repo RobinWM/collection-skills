@@ -1,365 +1,57 @@
 ---
 name: seo-google
-description: >
-  Google SEO APIs: Search Console (Search Analytics, URL Inspection, Sitemaps),
-  PageSpeed Insights v5, CrUX field data with 25-week history, Indexing API v3,
-  and GA4 organic traffic. Provides real Google field data for Core Web Vitals,
-  indexation status, search performance, and organic traffic trends. Use when
-  user says "search console", "GSC", "PageSpeed", "CrUX", "field data",
-  "indexing API", "GA4 organic", "URL inspection", "google api setup",
-  "real CWV data", "impressions", "clicks", "CTR", "position data",
-  "LCP", "INP", "CLS", "FCP", "TTFB", or "Lighthouse scores".
-user-invokable: true
-argument-hint: "[command] [url|property]"
+description: "Interpret Google Search Console, Analytics, PageSpeed or CrUX evidence from exports or authorized read tools. Use for Google SEO metrics."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Google SEO APIs
-## Shared Data Cache
+# Google search data
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+An explicit property export/tool result, dates, filters and report type.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-Direct access to Google's own SEO data. Bridges the gap between crawl-based
-analysis (existing codex-seo skills) and Google's real-time field data: actual
-Chrome user metrics, real indexation status, search performance, and organic traffic.
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-All APIs are free. Setup requires a Google Cloud project with API key and/or
-service account -- run `/seo google setup` for step-by-step instructions.
+## Supporting resources
 
-## Prerequisites
+Read only the resources needed for the selected part of this task:
 
-Before executing any command, check credentials:
-```bash
-python scripts/google_auth.py --check --json
-```
+- [supplied metric interpretation](../../references/data-analysis.md).
+- [field versus lab performance evidence](../../references/technical-checks.md).
+- [Google performance report template](../../assets/google-performance-report.md).
+- [index and discovery report template](../../assets/indexation-report.md).
 
-Config file: `~/.config/codex-seo/google-api.json`
-```json
-{
-  "service_account_path": "/path/to/service_account.json",
-  "api_key": "AIzaSy...",
-  "default_property": "sc-domain:example.com",
-  "ga4_property_id": "properties/123456789"
-}
-```
+## Workflow
 
-If missing, read `references/auth-setup.md` and walk the user through setup.
+1. Identify the property, row grain, time window, timezone, search type, device/country filters, aggregation and any provider truncation.
+2. Read [data analysis](../../references/data-analysis.md) for metric definitions and comparability checks. When a CSV and Python are available, run [the offline GSC calculator](../../scripts/analyze_gsc.py). Report clicks, impressions and CTR with their denominators; aggregate position with impression weights when that matches the export. The helper's totals cover supplied rows only. Use `--metadata` with a user-supplied property/date/filter sidecar when context is known; it remains supplied scope, not independently verified account access.
+3. Compare equal-length periods and segment page/query/device patterns. Keep missing/private queries and reporting lag visible. A traffic drop's timing is not proof of an algorithm cause.
+4. For performance data, separate PageSpeed lab runs from CrUX field samples and page-level from origin-level results. Record device and dates.
+5. Translate supported patterns into specific page/technical hypotheses and the next check. Keep GSC clicks separate from GA4 sessions and conversions.
+6. For inspection or indexing requests, use actual returned status and current API scope. Draft steps rather than running write endpoints without explicit authorization.
 
-### Credential Tiers
+## Deliverable
 
-| Tier | Detection | Available Commands |
-|------|-----------|-------------------|
-| **0** (API Key) | `api_key` present | `pagespeed`, `crux`, `crux-history`, `youtube`, `nlp` |
-| **1** (OAuth/SA) | + OAuth token or service account | Tier 0 + `gsc`, `inspect`, `sitemaps`, `index` |
-| **2** (Full) | + `ga4_property_id` configured | Tier 1 + `ga4`, `ga4-pages` |
-| **3** (Ads) | + `ads_developer_token` + `ads_customer_id` | Tier 2 + `keywords`, `volume` |
+A source-scoped metric readout, segment findings, calculation notes, priorities and a validation plan. Use the linked performance template for a substantial metric report and the index template for URL inspection or discovery evidence.
 
-Always communicate the detected tier before running commands.
+## Boundary
 
-## Quick Reference
+This package has no Google OAuth integration. Never request a key/token in chat, invent account access, or use the Indexing API for ordinary articles.
 
-| Command | What it does | Tier |
-|---------|-------------|------|
-| `/seo google setup` | Check/configure API credentials | -- |
-| `/seo google pagespeed <url>` | PSI Lighthouse + CrUX field data | 0 |
-| `/seo google crux <url>` | CrUX field data only (p75 metrics) | 0 |
-| `/seo google crux-history <url>` | 25-week CWV trend analysis | 0 |
-| `/seo google gsc <property>` | Search Console: clicks, impressions, CTR, position | 1 |
-| `/seo google inspect <url>` | URL Inspection: index status, canonical, crawl info | 1 |
-| `/seo google inspect-batch <file>` | Batch URL Inspection from file | 1 |
-| `/seo google sitemaps <property>` | GSC sitemap status | 1 |
-| `/seo google index <url>` | Submit URL to Indexing API | 1 |
-| `/seo google index-batch <file>` | Batch submit up to 200 URLs | 1 |
-| `/seo google ga4 [property-id]` | GA4 organic traffic report | 2 |
-| `/seo google ga4-pages [property-id]` | Top organic landing pages | 2 |
-| `/seo google youtube <query>` | YouTube video search (views, likes, duration) | 0 |
-| `/seo google youtube-video <id>` | YouTube video details + top comments | 0 |
-| `/seo google nlp <url-or-text>` | NLP entity extraction + sentiment + classification | 0 |
-| `/seo google entities <url-or-text>` | Entity analysis only (for E-E-A-T) | 0 |
-| `/seo google keywords <seed>` | Keyword ideas from Google Ads Keyword Planner | 3 |
-| `/seo google volume <keywords>` | Search volume lookup from Keyword Planner | 3 |
-| `/seo google entity <query>` | Knowledge Graph entity check | 0 |
-| `/seo google safety <url>` | Web Risk URL safety check | 0 |
-| `/seo google quotas` | Show rate limits for all APIs | -- |
-
----
-
-## PageSpeed + CrUX
-
-### `/seo google pagespeed <url>`
-
-Combined Lighthouse lab data + CrUX field data.
-
-**Script:** `python scripts/pagespeed_check.py <url> --json`
-**Reference:** `references/pagespeed-crux-api.md`
-**Default:** Both mobile + desktop strategies, all Lighthouse categories.
-
-Output merges lab scores (point-in-time Lighthouse) with field data (28-day
-Chrome user metrics). CrUX tries URL-level first, falls back to origin-level.
-
-### `/seo google crux <url>`
-
-CrUX field data only (no Lighthouse run). Faster.
-
-**Script:** `python scripts/pagespeed_check.py <url> --crux-only --json`
-
-### `/seo google crux-history <url>`
-
-25-week CrUX History trends. Shows whether CWV metrics are improving, stable, or degrading.
-
-**Script:** `python scripts/crux_history.py <url> --json`
-**Reference:** `references/pagespeed-crux-api.md`
-
-Output includes per-metric trend direction, percentage change, and weekly p75 values.
-
----
-
-## Search Console
-
-### `/seo google gsc <property>`
-
-Search Analytics: clicks, impressions, CTR, position for last 28 days.
-
-**Script:** `python scripts/gsc_query.py --property <property> --json`
-**Reference:** `references/search-console-api.md`
-**Default:** 28 days, dimensions=query,page, type=web, limit=1000.
-
-Includes quick-win detection: queries at position 4-10 with high impressions.
-
-### `/seo google inspect <url>`
-
-URL Inspection: real indexation status from Google.
-
-**Script:** `python scripts/gsc_inspect.py <url> --json`
-
-Returns: verdict (PASS/FAIL), coverage state, robots.txt status, indexing state,
-page fetch state, canonical selection, mobile usability, rich results.
-
-### `/seo google inspect-batch <file>`
-
-Batch inspection from a file (one URL per line). Rate limited to 2,000/day per site.
-
-**Script:** `python scripts/gsc_inspect.py --batch <file> --json`
-
-### `/seo google sitemaps <property>`
-
-List submitted sitemaps with status, errors, warnings.
-
-**Script:** `python scripts/gsc_query.py sitemaps --property <property> --json`
-
----
-
-## Indexing API
-
-### `/seo google index <url>`
-
-Notify Google of a URL update.
-
-**Script:** `python scripts/indexing_notify.py <url> --json`
-**Reference:** `references/indexing-api.md`
-
-The Indexing API is officially for JobPosting and BroadcastEvent/VideoObject pages.
-Always inform the user of this restriction. Daily quota: 200 publish requests.
-
-### `/seo google index-batch <file>`
-
-Batch submit URLs from a file. Tracks quota usage.
-
-**Script:** `python scripts/indexing_notify.py --batch <file> --json`
-
----
-
-## GA4 Traffic
-
-### `/seo google ga4 [property-id]`
-
-Organic traffic report: daily sessions, users, pageviews, bounce rate, engagement.
-
-**Script:** `python scripts/ga4_report.py --property <id> --json`
-**Reference:** `references/ga4-data-api.md`
-**Default:** 28 days, filtered to Organic Search channel group.
-
-### `/seo google ga4-pages [property-id]`
-
-Top organic landing pages ranked by sessions.
-
-**Script:** `python scripts/ga4_report.py --property <id> --report top-pages --json`
-
----
-
-## YouTube (Video SEO)
-
-YouTube mentions have the strongest AI visibility correlation (0.737). Free, API key only.
-
-### `/seo google youtube <query>`
-
-Search YouTube for videos. Returns title, channel, views, likes, duration.
-
-**Script:** `python scripts/youtube_search.py search "<query>" --json`
-**Reference:** `references/youtube-api.md`
-**Quota:** 100 units per search (10,000 units/day free).
-
-### `/seo google youtube-video <video_id>`
-
-Detailed video info + tags + top 10 comments.
-
-**Script:** `python scripts/youtube_search.py video <video_id> --json`
-**Quota:** 2 units (video details + comments).
-
----
-
-## NLP Content Analysis
-
-Google's own entity/sentiment analysis. Enhances E-E-A-T scoring.
-
-### `/seo google nlp <url-or-text>`
-
-Full NLP analysis: entities, sentiment, content classification.
-
-**Script:** `python scripts/nlp_analyze.py --url <url> --json` or `--text "..."`
-**Reference:** `references/nlp-api.md`
-**Free tier:** 5,000 units/month. Requires billing enabled on GCP project.
-
-### `/seo google entities <url-or-text>`
-
-Entity extraction only (faster, less quota).
-
-**Script:** `python scripts/nlp_analyze.py --url <url> --features entities --json`
-
----
-
-## Keyword Research (Google Ads)
-
-Gold-standard keyword volume data. Requires Google Ads account.
-
-### `/seo google keywords <seed>`
-
-Generate keyword ideas from seed terms.
-
-**Script:** `python scripts/keyword_planner.py ideas "<seed>" --json`
-**Reference:** `references/keyword-planner-api.md`
-**Requires:** Ads developer token + customer ID in config (Tier 3).
-
-### `/seo google volume <keywords>`
-
-Search volume for specific keywords (comma-separated).
-
-**Script:** `python scripts/keyword_planner.py volume "<kw1>,<kw2>" --json`
-
----
-
-## Supplementary
-
-### `/seo google entity <query>`
-
-Knowledge Graph entity check. Verifies brand presence.
-
-**Reference:** `references/supplementary-apis.md`
-Uses Knowledge Graph Search API with API key.
-
-### `/seo google safety <url>`
-
-Web Risk API check for malware/social engineering flags.
-
-**Reference:** `references/supplementary-apis.md`
-
-### `/seo google quotas`
-
-Display rate limits table. Read `references/rate-limits-quotas.md`.
-
----
-
-## Reports
-
-After any analysis command, offer to generate a PDF/HTML report.
-
-### `/seo google report <type>`
-
-Generate a professional PDF report with charts and analytics.
-
-**Script:** `python scripts/google_report.py --type <type> --data <json> --domain <domain> --format pdf`
-
-| Type | Input | Output |
-|------|-------|--------|
-| `cwv-audit` | PSI + CrUX + CrUX History data | Core Web Vitals audit with gauges, timelines, distributions |
-| `gsc-performance` | GSC query data | Search Console report with query tables, quick wins |
-| `indexation` | Batch inspection data | Indexation status with coverage donut chart |
-| `full` | All data combined | Comprehensive Google SEO report (all sections) |
-
-**Workflow:**
-1. Run data collection commands (pagespeed, gsc, inspect-batch, etc.)
-2. Save JSON output to file: `python scripts/pagespeed_check.py <url> --json > data.json`
-3. Generate report: `python scripts/google_report.py --type cwv-audit --data data.json --domain <domain>`
-
-**Convention:** After completing analysis, suggest: "Generate a report? Use `/seo google report <type>`"
-
----
-
-## Rate Limits
-
-| API | Per-Minute | Per-Day | Auth |
-|-----|-----------|---------|------|
-| PSI v5 | 240 QPM | 25,000 QPD | API Key |
-| CrUX + History | 150 QPM (shared) | Unlimited | API Key |
-| GSC Search Analytics | 1,200 QPM/site | 30M QPD | Service Account |
-| GSC URL Inspection | 600 QPM | 2,000 QPD/site | Service Account |
-| Indexing API | 380 RPM | 200 publish/day | Service Account |
-| GA4 Data API | 10 concurrent | ~25K tokens/day | Service Account |
-
-## Cross-Skill Integration
-
-- **seo-audit**: Spawns `seo-google` agent for live CWV + indexation data (conditional)
-- **seo-technical**: Uses pagespeed_check.py for real CWV field data
-- **seo-performance**: CrUX field data supplements Lighthouse lab data
-- **seo-sitemap**: GSC sitemap status shows real crawl/index coverage
-- **seo-content**: GSC query data informs keyword targeting
-- **seo-geo**: GSC search appearance data includes AI Overview references
-
-## Output Format
-
-- CWV metrics: traffic-light rating (Good / Needs Improvement / Poor)
-- Performance reports: tables with sortable columns
-- Always include data freshness note
-- Save reports as `GOOGLE-API-REPORT-{domain}.md`
-- Use templates from `assets/templates/` for structured output
-
-## Technical Notes
-
-- INP replaced FID on March 12, 2024. Never reference FID.
-- CLS values from CrUX are string-encoded (e.g., "0.05"). Scripts handle parsing.
-- CrUX 404 = insufficient traffic, not an auth error.
-- Search Analytics data has 2-3 day lag.
-- `round_trip_time` replaced `effectiveConnectionType` in CrUX (Feb 2025).
-- Custom Search JSON API is closed to new customers (2025).
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| No credentials configured | Run `/seo google setup`. List Tier 0 commands that work with just an API key. |
-| Service account lacks GSC access | Report error. Instruct: add `client_email` to GSC > Settings > Users > Add. |
-| CrUX data unavailable (404) | Report insufficient Chrome traffic. Suggest PSI lab data as fallback. |
-| GA4 property not found | Report error. Show how to find property ID in GA4 Admin > Property Details. |
-| Indexing API quota exceeded | Report 200/day limit. Suggest prioritizing most important URLs. |
-| Rate limit (429) | Wait and retry with exponential backoff. Report which API hit the limit. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-google workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-google/SKILL.md).

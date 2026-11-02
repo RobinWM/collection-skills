@@ -1,157 +1,56 @@
 ---
 name: seo-audit
-description: "Full website SEO audit with parallel subagent delegation. Crawls up to 500 pages, detects business type, delegates to up to 15 specialists (8 always + 7 conditional), generates health score. Use when user says audit, full SEO check, SEO best-practice review, analyze my site, website health check, or find SEO issues."
-user-invokable: true
-argument-hint: "[url]"
+description: "Audit a website for SEO problems and prioritize a practical fix plan. Use for whole-site audits or a broad request to improve a site."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Full Website SEO Audit
-## Shared Data Cache
+# Website SEO audit
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+A site URL or a supplied crawl. Use any stated business goal, market and page inventory.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-## Process
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-1. **Fetch homepage**: use `scripts/fetch_page.py` to retrieve HTML
-2. **Detect business type**: analyze homepage signals per seo orchestrator
-3. **Crawl site**: follow internal links up to 500 pages, respect robots.txt
-4. **Delegate to subagents** (if available, otherwise run inline sequentially):
-   - `seo-technical` -- robots.txt, sitemaps, canonicals, Core Web Vitals, security headers
-   - `seo-content` -- E-E-A-T, readability, thin content, AI citation readiness
-   - `seo-schema` -- detection, validation, generation recommendations
-   - `seo-sitemap` -- structure analysis, quality gates, missing pages
-   - `seo-performance` -- LCP, INP, CLS measurements
-   - `seo-visual` -- screenshots, mobile testing, above-fold analysis
-   - `seo-geo` -- AI crawler access, llms.txt, citability, brand mention signals
-   - `seo-local` -- GBP signals, NAP consistency, reviews, local schema, industry-specific local factors (spawn when Local Service industry detected: brick-and-mortar, SAB, or hybrid business type)
-   - `seo-maps` -- Geo-grid rank tracking, GBP audit, review intelligence, competitor radius mapping (spawn when Local Service detected AND DataForSEO MCP available)
-   - `seo-google` -- CWV field data (CrUX), URL indexation (GSC), organic traffic (GA4) (spawn when Google API credentials detected via `python scripts/google_auth.py --check`)
-   - `seo-backlinks` -- Backlink profile data: DA/PA, referring domains, anchor text, toxic links (spawn when Moz or Bing API credentials detected via `python scripts/backlinks_auth.py --check`, or always include Common Crawl domain-level metrics)
-   - `seo-cluster` -- Semantic clustering analysis (spawn when content strategy signals detected: blog, pillar pages, topic clusters)
-   - `seo-sxo` -- Search experience analysis: page-type mismatch, user stories, persona scoring (always include in full audits)
-   - `seo-drift` -- Drift analysis: compare against stored baseline (spawn when drift baseline exists for the URL via `python scripts/drift_history.py <url>`)
-   - `seo-ecommerce` -- Product schema, marketplace intelligence (spawn when E-commerce industry detected)
-5. **Score** -- aggregate into SEO Health Score (0-100)
-6. **Report** -- generate prioritized action plan
+## Supporting resources
 
-## Crawl Configuration
+Read only the resources needed for the selected part of this task:
 
-```
-Max pages: 500
-Respect robots.txt: Yes
-Follow redirects: Yes (max 3 hops)
-Timeout per page: 30 seconds
-Concurrent requests: 5
-Delay between requests: 1 second
-```
+- [technical coverage](../../references/technical-checks.md).
+- [editorial checks](../../references/content-review.md).
+- [markup decisions](../../references/schema-decisions.md).
 
-## Output Files
+## Workflow
 
-- `FULL-AUDIT-REPORT.md`: Comprehensive findings
-- `ACTION-PLAN.md`: Prioritized recommendations (Critical > High > Medium > Low)
-- `screenshots/`: Desktop + mobile captures (if Playwright available)
-- **PDF Report** (recommended): Generate a professional A4 PDF using `scripts/google_report.py --type full`. This produces a white-cover enterprise report with TOC, executive summary, charts (Lighthouse gauges, query bars, index donut), metric cards, threshold tables, prioritized recommendations with effort estimates, and implementation roadmap. Always offer PDF generation after completing an audit.
+1. Start with the homepage and detect the page families that support the business: products, services, locations, articles, documentation or landing pages.
+2. Discover a bounded representative sample using available links, sitemap entries or a supplied crawl. Record discovery method, visited URLs and failed requests. A suggested first pass is the homepage and one or two pages from each material family; state the sampling limit.
+3. Inspect technical controls, intent and content quality, metadata and internal links, structured data, performance evidence, image purpose and AI-search accessibility. Use narrow bundled skills only for the relevant depth.
+4. Identify repeated template defects separately from individual-page issues. Confirm an apparent indexing blocker is unintended before escalating it.
+5. Synthesize findings into a dependency sequence: verified blockers first, then important templates/pages, then measurable content and search-experience improvements.
+6. Read the scoring reference if a score is useful. With unavailable field/lab performance or other category evidence, withhold the overall score and show coverage.
 
-## Scoring Weights
+## Deliverable
 
-| Category | Weight |
-|----------|--------|
-| Technical SEO | 22% |
-| Content Quality | 23% |
-| On-Page SEO | 20% |
-| Schema / Structured Data | 10% |
-| Performance (CWV) | 10% |
-| AI Search Readiness | 10% |
-| Images | 5% |
+A report using ../../assets/audit-template.md, an evidence ledger, and a fix backlog with owner role, dependency, effort assumption and success check. Produce files when the host supports them.
 
-## Report Structure
+## Boundary
 
-### Executive Summary
-- Overall SEO Health Score (0-100)
-- Business type detected
-- Top 5 critical issues
-- Top 5 quick wins
+Do not claim a complete crawl, actual index status, measured CWV or traffic growth without the corresponding evidence.
 
-### Technical SEO
-- Crawlability issues
-- Indexability problems
-- Security concerns
-- Core Web Vitals status
-
-### Content Quality
-- E-E-A-T assessment
-- Thin content pages
-- Duplicate content issues
-- Readability scores
-
-### On-Page SEO
-- Title tag issues
-- Meta description problems
-- Heading structure
-- Internal linking gaps
-
-### Schema & Structured Data
-- Current implementation
-- Validation errors
-- Missing opportunities
-
-### Performance
-- LCP, INP, CLS scores
-- Resource optimization needs
-- Third-party script impact
-
-### Images
-- Missing alt text
-- Oversized images
-- Format recommendations
-
-### AI Search Readiness
-- Citability score
-- Structural improvements
-- Authority signals
-
-## Priority Definitions
-
-- **Critical**: Blocks indexing or causes penalties (fix immediately)
-- **High**: Significantly impacts rankings (fix within 1 week)
-- **Medium**: Optimization opportunity (fix within 1 month)
-- **Low**: Nice to have (backlog)
-
-## DataForSEO Integration (Optional)
-
-If DataForSEO MCP tools are available, spawn the `seo-dataforseo` agent alongside existing subagents to enrich the audit with live data: real SERP positions, backlink profiles with spam scores, on-page analysis (Lighthouse), business listings, and AI visibility checks (ChatGPT scraper, LLM mentions).
-
-## Google API Integration (Optional)
-
-If Google API credentials are configured (`python scripts/google_auth.py --check`), spawn the `seo-google` agent to enrich the audit with real Google field data: CrUX Core Web Vitals (replaces lab-only estimates), GSC URL indexation status, search performance (clicks, impressions, CTR), and GA4 organic traffic trends. The Performance (CWV) category score benefits most from field data.
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| URL unreachable (DNS failure, connection refused) | Report the error clearly. Do not guess site content. Suggest the user verify the URL and try again. |
-| robots.txt blocks crawling | Report which paths are blocked. Analyze only accessible pages and note the limitation in the report. |
-| Rate limiting (429 responses) | Back off and reduce concurrent requests. Report partial results with a note on which sections could not be completed. |
-| Timeout on large sites (500+ pages) | Cap the crawl at the timeout limit. Report findings for pages crawled and estimate total site scope. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-audit workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-audit/SKILL.md).

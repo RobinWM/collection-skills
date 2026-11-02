@@ -1,196 +1,69 @@
 ---
 name: seo-image-gen
-description: "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when user says \"generate image\", \"OG image\", \"social preview\", \"hero image\", \"blog image\", \"product photo\", \"infographic\", \"seo image\", \"create visual\", \"image-gen\", \"favicon\", \"schema image\", \"pinterest pin\", \"generate visual\", \"banner\", or \"thumbnail\"."
-argument-hint: "[og|hero|product|infographic|custom|batch] <description>"
-user-invokable: true
+description: "Create or edit SEO images with ChatGPT's integrated image generation. Use for requested blog heroes, social previews, product illustrations, local-service visuals and infographics."
 license: MIT
-compatibility: "Requires nanobanana MCP server"
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# SEO Image Gen: AI Image Generation for SEO Assets (Extension)
-## Shared Data Cache
+# SEO image generation
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+The requested image, its placement and known brand/product facts. Existing
+images can be edit targets or visual references; identify their role.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-Generate production-ready images for SEO use cases using Gemini's image generation
-via the banana Creative Director pipeline. Maps SEO needs to optimized domain modes,
-aspect ratios, and resolution defaults.
+Read [the operating contract](../../references/operating-contract.md) and
+[native image workflow](../../references/native-images.md). Choose a relevant
+[asset recipe](../../assets/image-recipes.md) when the brief needs one.
 
-## Architecture Note
+## Workflow
 
-This extension is built on the Banana image-generation pipeline
-for SEO-specific image workflows in Codex.
+1. Preserve the user's concept, exact requested text, brand cues and supplied
+   product details. Ask one question only if an essential input is missing.
+2. Decide whether this is creation, a variant or an edit. For an edit, inspect
+   the actual target first and state which elements must be preserved.
+3. Build a concise prompt: purpose, subject, composition, style, exact text,
+   reference roles and constraints. Use known facts for diagrams, labels and
+   infographics. Generated visuals cannot establish real product appearance,
+   business premises, staff identities, testimonials or statistical evidence.
+4. Call the host's integrated image-generation/editing tool directly when it
+   is available. Follow that tool's current instructions for reference-image
+   selection, transparency and returning the result. A normal creation request
+   does not require an API key, provider installation or another confirmation.
+5. Use genuine transparency for a requested cutout and preserve existing
+   alpha on edits. Include the actual edit target/reference using the tool's
+   supported mechanism. If a required reference is missing, request that image.
+6. Inspect the returned image for subject fidelity, text accuracy, composition,
+   cropping and preserved edit constraints. Make a targeted correction when
+   the result materially misses the brief. Do not manufacture a success claim
+   after a failed generation or use unrelated output as the requested asset.
+7. Deliver the generated image inline and any actual file the host returned.
+   Include a useful filename, context-sensitive alt text and intended placement.
+   State actual dimensions/format only from the returned file or metadata.
+   Provide responsive/lazy-loading guidance through seo-images when relevant.
 
-This skill has two components with distinct roles:
-- **SKILL.md** (this file): Handles interactive `/seo image-gen` commands for generating images
-- **Agent** (`agents/seo-image-gen.toml`): Audit-only analyst spawned during `/seo audit` to assess existing OG/social images and produce a generation plan (never auto-generates)
+## Deliverable
 
-## Prerequisites
+The requested visual, a concise prompt/recipe record, filename and alt text.
+Use [the image delivery template](../../assets/image-delivery.md) for multiple
+assets or implementation handoff. Preserve existing files; a generated draft
+does not authorize replacing or publishing a live asset.
 
-This skill requires the banana extension to be installed:
-```bash
-./extensions/banana/install.sh
-```
+## Boundary
 
-**Check availability:** Before using any image generation tool, verify the MCP server
-is connected by checking if `gemini_generate_image` or `set_aspect_ratio` tools are
-available. If tools are not available, inform the user the extension is not installed
-and provide install instructions.
+If integrated image generation is unavailable in this chat, state that limit
+and deliver a ready-to-run visual brief. Do not switch to an external provider,
+paid API, CLI or dependency installation. Existing editable SVG/icon assets
+can be edited as vectors when that better fits the user request.
 
-## Quick Reference
-
-| Command | What it does |
-|---------|-------------|
-| `/seo image-gen og <description>` | Generate OG/social preview image (1200x630 feel) |
-| `/seo image-gen hero <description>` | Blog hero image (widescreen, dramatic) |
-| `/seo image-gen product <description>` | Product photography (clean, white BG) |
-| `/seo image-gen infographic <description>` | Infographic visual (vertical, data-heavy) |
-| `/seo image-gen custom <description>` | Custom image with full Creative Director pipeline |
-| `/seo image-gen batch <description> [N]` | Generate N variations (default: 3) |
-
-## SEO Image Use Cases
-
-Each use case maps to pre-configured banana parameters:
-
-| Use Case | Aspect Ratio | Resolution | Domain Mode | Notes |
-|----------|-------------|------------|-------------|-------|
-| **OG/Social Preview** | `16:9` | `1K` | Product or UI/Web | Clean, professional, text-friendly |
-| **Blog Hero** | `16:9` | `2K` | Cinema or Editorial | Dramatic, atmospheric, editorial quality |
-| **Schema Image** | `4:3` | `1K` | Product | Clean, descriptive, schema ImageObject |
-| **Social Square** | `1:1` | `1K` | UI/Web | Platform-optimized square |
-| **Product Photo** | `4:3` | `2K` | Product | White background, studio lighting |
-| **Infographic** | `2:3` | `4K` | Infographic | Data-heavy, vertical layout |
-| **Favicon/Icon** | `1:1` | `512` | Logo | Minimal, scalable, recognizable |
-| **Pinterest Pin** | `2:3` | `2K` | Editorial | Tall vertical card |
-
-## Generation Pipeline
-
-For every generation request:
-
-1. **Identify use case** from command or context (og, hero, product, etc.)
-2. **Apply SEO defaults** from the use cases table above
-3. **Set aspect ratio** via `set_aspect_ratio` MCP tool
-4. **Construct Reasoning Brief** using the banana Creative Director pipeline:
-   - Load `references/prompt-engineering.md` for the 6-component system
-   - Apply domain mode emphasis (Subject 30%, Style 25%, Context 15%, etc.)
-   - Be SPECIFIC and VISCERAL: describe what the camera sees
-5. **Generate** via `gemini_generate_image` MCP tool
-6. **Post-generation SEO checklist** (see below)
-
-### Check for Presets
-
-If the user mentions a brand or has SEO presets configured:
-```bash
-python3 scripts/presets.py list
-```
-Load matching preset and apply as defaults. Also check `references/seo-image-presets.md`
-for SEO-specific preset templates.
-
-## Post-Generation SEO Checklist
-
-After every successful generation, guide the user on:
-
-1. **Alt text**:Write descriptive, keyword-rich alt text for the generated image
-2. **File naming**:Rename to SEO-friendly format: `keyword-description-widthxheight.webp`
-3. **WebP conversion**:Convert to WebP for optimal page speed:
-   ```bash
-   magick output.png -quality 85 output.webp
-   ```
-4. **File size**:Target under 200KB for hero images, under 100KB for thumbnails
-5. **Schema markup**:Suggest `ImageObject` schema for the generated image:
-   ```json
-   {
-     "@type": "ImageObject",
-     "url": "https://example.com/images/keyword-description.webp",
-     "width": 1200,
-     "height": 630,
-     "caption": "Descriptive caption with target keyword"
-   }
-   ```
-6. **OG meta tags**:For social preview images, remind about:
-   ```html
-   <meta property="og:image" content="https://example.com/images/og-image.webp" />
-   <meta property="og:image:width" content="1200" />
-   <meta property="og:image:height" content="630" />
-   <meta property="og:image:alt" content="Descriptive alt text" />
-   ```
-
-## Cost Awareness
-
-Image generation costs money. Be transparent:
-- Show estimated cost before generating (especially for batch)
-- Log every generation: `python3 scripts/cost_tracker.py log --model MODEL --resolution RES --prompt "brief"`
-- Run `cost_tracker.py summary` if user asks about usage
-
-Approximate costs (gemini-3.1-flash):
-- 512: ~$0.02/image
-- 1K resolution: ~$0.04/image
-- 2K resolution: ~$0.08/image
-- 4K resolution: ~$0.16/image
-
-## Model Routing
-
-| Scenario | Model | Why |
-|----------|-------|-----|
-| OG images, social previews | `gemini-3.1-flash-image-preview` @ 1K | Fast, cost-effective |
-| Hero images, product photos | `gemini-3.1-flash-image-preview` @ 2K | Quality + detail |
-| Infographics with text | `gemini-3.1-flash-image-preview` @ 2K, thinking: high | Better text rendering |
-| Quick drafts | `gemini-2.5-flash-image` @ 512 | Rapid iteration |
-
-## Error Handling
-
-| Error | Resolution |
-|-------|-----------|
-| MCP not configured | Run `./extensions/banana/install.sh` |
-| API key invalid | New key at https://aistudio.google.com/apikey |
-| Rate limited (429) | Wait 60s, retry. Free tier: ~10 RPM / ~500 RPD |
-| `IMAGE_SAFETY` | Rephrase prompt - see `references/prompt-engineering.md` Safety section |
-| MCP unavailable | Fall back: `python3 scripts/generate.py --prompt "..." --aspect-ratio "16:9"` |
-| Extension not installed | Show install instructions: `./extensions/banana/install.sh` |
-
-## Cross-Skill Integration
-
-- **seo-images** (analysis) feeds into **seo-image-gen** (generation): audit results from `/seo images` identify missing or low-quality images; use those findings to drive `/seo image-gen` commands
-- **seo-audit** spawns the seo-image-gen **agent** (not this skill) to analyze OG/social images across the site and produce a prioritized generation plan
-- **seo-schema** can consume generated images: after generation, suggest `ImageObject` schema markup pointing to the new assets
-
-## Reference Documentation
-
-Load on-demand. Do NOT load all at startup:
-- `references/prompt-engineering.md`:6-component system, domain modes, templates
-- `references/gemini-models.md`:Model specs, rate limits, capabilities
-- `references/mcp-tools.md`:MCP tool parameters and responses
-- `references/post-processing.md`:ImageMagick/FFmpeg pipeline recipes
-- `references/cost-tracking.md`:Pricing, usage tracking
-- `references/presets.md`:Brand preset management
-- `references/seo-image-presets.md`:SEO-specific preset templates
-
-## Response Format
-
-After generating, always provide:
-1. **Image path**:where it was saved
-2. **Crafted prompt**:show what was sent to the API (educational)
-3. **Settings**:model, aspect ratio, resolution
-4. **SEO checklist**:alt text suggestion, file naming, WebP conversion
-5. **Schema snippet**:ImageObject or og:image markup if applicable
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [SEO image workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-image-gen/SKILL.md).

@@ -1,147 +1,57 @@
 ---
 name: seo-plan
-description: >
-  Strategic SEO planning for new or existing websites. Industry-specific
-  templates, competitive analysis, content strategy, and implementation
-  roadmap. Use when user says "SEO plan", "SEO strategy", "SEO planning",
-  "SEO best practices for <topic>", "content strategy", "keyword strategy",
-  "content calendar", "site architecture", "SEO roadmap", or asks for
-  organic growth guidance without a specific URL.
-user-invokable: true
-argument-hint: "[business-type]"
+description: "Create an SEO strategy and implementation roadmap around business goals, available evidence and resources. Use for SEO planning."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Strategic SEO Planning
-## Shared Data Cache
+# SEO strategy
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+A business model, target audience/market, website if present, and known constraints.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-## Process
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-### 1. Discovery
-- Business type, target audience, competitors, goals
-- Current site assessment (if exists)
-- Budget and timeline constraints
-- Key performance indicators (KPIs)
+## Supporting resources
 
-### 2. Competitive Analysis
-- Identify top 5 competitors
-- Analyze their content strategy, schema usage, technical setup
-- Identify keyword gaps and content opportunities
-- Assess their E-E-A-T signals
-- Estimate their domain authority
+Read only the resources needed for the selected part of this task:
 
-### 3. Architecture Design
-- Load industry template from `assets/` directory
-- Design URL hierarchy and content pillars
-- Plan internal linking strategy
-- Sitemap structure with quality gates applied
-- Information architecture for user journeys
+- [all six business-model archetypes](../../references/strategy-archetypes.md).
+- [page family decisions](../../references/page-type-briefs.md).
 
-### 4. Content Strategy
-- Content gaps vs competitors
-- Page types and estimated counts
-- Blog/resource topics and publishing cadence
-- E-E-A-T building plan (author bios, credentials, experience signals)
-- Content calendar with priorities
+- [strategy worksheet](../../assets/strategy-plan.md).
 
-### 5. Technical Foundation
-- Hosting and performance requirements
-- Schema markup plan per page type
-- Core Web Vitals baseline targets
-- AI search readiness requirements
-- Mobile-first considerations
+## Workflow
 
-### 6. Implementation Roadmap (4 phases)
+1. Start from the desired business outcome and current evidence. Use explicit assumptions for missing baselines, staffing or budgets rather than manufacturing forecasts.
+2. Choose priorities by business type: SaaS tasks and product education, local services and service areas, ecommerce catalogs, publishers' trust and coverage, or agencies' proof and lead journeys.
+3. Assess demand and competitive intent from sources that are actually available. Distinguish researched opportunities from unvalidated topic candidates.
+4. Design page families, internal-link architecture and content priorities that support the product's real value. Retain existing useful content and contracts.
+5. Sequence technical blockers, high-value template changes, evidence-rich content and measurement. Give phased options with effort assumptions and decision-relevant tradeoffs.
+6. Define baselines, leading indicators, outcomes and a review cadence. Revenue or traffic targets should be user goals or explicit scenarios, not promised results.
 
-#### Phase 1: Foundation (weeks 1-4)
-- Technical setup and infrastructure
-- Core pages (home, about, contact, main services)
-- Essential schema implementation
-- Analytics and tracking setup
+## Deliverable
 
-#### Phase 2: Expansion (weeks 5-12)
-- Content creation for primary pages
-- Blog launch with initial posts
-- Internal linking structure
-- Local SEO setup (if applicable)
+A strategy, dependency roadmap, content/page priorities and measurement framework. Include what evidence would change the recommendation.
 
-#### Phase 3: Scale (weeks 13-24)
-- Advanced content development
-- Link building and outreach
-- GEO optimization
-- Performance optimization
+## Boundary
 
-#### Phase 4: Authority (months 7-12)
-- Thought leadership content
-- PR and media mentions
-- Advanced schema implementation
-- Continuous optimization
+Planning does not authorize publishing, hiring, provider spending or monitoring automation.
 
-## Industry Templates
-
-Load from `assets/` directory:
-- `saas.md`: SaaS/software companies
-- `local-service.md`: Local service businesses
-- `ecommerce.md`: E-commerce stores
-- `publisher.md`: Content publishers/media
-- `agency.md`: Agencies and consultancies
-- `generic.md`: General business template
-
-## Output
-
-### Deliverables
-- `SEO-STRATEGY.md`: Complete strategic plan
-- `COMPETITOR-ANALYSIS.md`: Competitive insights
-- `CONTENT-CALENDAR.md`: Content roadmap
-- `IMPLEMENTATION-ROADMAP.md`: Phased action plan
-- `SITE-STRUCTURE.md`: URL hierarchy and architecture
-
-### KPI Targets
-| Metric | Baseline | 3 Month | 6 Month | 12 Month |
-|--------|----------|---------|---------|----------|
-| Organic Traffic | ... | ... | ... | ... |
-| Keyword Rankings | ... | ... | ... | ... |
-| Domain Authority | ... | ... | ... | ... |
-| Indexed Pages | ... | ... | ... | ... |
-| Core Web Vitals | ... | ... | ... | ... |
-
-### Success Criteria
-- Clear, measurable goals per phase
-- Resource requirements defined
-- Dependencies identified
-- Risk mitigation strategies
-
-## DataForSEO Integration (Optional)
-
-If DataForSEO MCP tools are available, use `dataforseo_labs_google_competitors_domain` and `dataforseo_labs_google_domain_intersection` for real competitive intelligence, `dataforseo_labs_bulk_traffic_estimation` for traffic estimates, `kw_data_google_ads_search_volume` and `dataforseo_labs_bulk_keyword_difficulty` for keyword research, and `business_data_business_listings_search` for local business data.
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| Unrecognized business type | Fall back to `generic.md` template. Inform user that no industry-specific template was found and proceed with the general business template. |
-| No website URL provided | Proceed with new-site planning mode. Skip current site assessment and competitive gap analysis that require a live URL. |
-| Industry template not found | Check `assets/` directory for available templates. If the requested template file is missing, use `generic.md` and note the missing template in output. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-plan workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-plan/SKILL.md).

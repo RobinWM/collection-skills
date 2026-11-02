@@ -1,138 +1,55 @@
 ---
 name: seo-sitemap
-description: >
-  Analyze existing XML sitemaps or generate new ones with industry templates.
-  Validates format, URLs, and structure. Use when user says "sitemap",
-  "generate sitemap", "sitemap issues", or "XML sitemap".
-user-invokable: true
-argument-hint: "[url or generate]"
+description: "Validate, analyze or generate XML sitemaps from a supplied document or verified URL inventory. Use for sitemap tasks."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Sitemap Analysis & Generation
-## Shared Data Cache
+# Sitemap review
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+A sitemap URL/XML document or an explicit inventory of intended canonical URLs.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-## Mode 1: Analyze Existing Sitemap
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-### Validation Checks
-- Valid XML format
-- URL count <50,000 per file (protocol limit)
-- All URLs return HTTP 200
-- `<lastmod>` dates are accurate (not all identical)
-- No deprecated tags: `<priority>` and `<changefreq>` are ignored by Google
-- Sitemap referenced in robots.txt
-- Compare crawled pages vs sitemap; flag missing pages
+## Supporting resources
 
-### Quality Signals
-- Sitemap index file if >50k URLs
-- Split by content type (pages, posts, images, videos)
-- No non-canonical URLs in sitemap
-- No noindexed URLs in sitemap
-- No redirected URLs in sitemap
-- HTTPS URLs only (no HTTP)
+Read only the resources needed for the selected part of this task:
 
-### Common Issues
-| Issue | Severity | Fix |
-|-------|----------|-----|
-| >50k URLs in single file | Critical | Split with sitemap index |
-| Non-200 URLs | High | Remove or fix broken URLs |
-| Noindexed URLs included | High | Remove from sitemap |
-| Redirected URLs included | Medium | Update to final URLs |
-| All identical lastmod | Low | Use actual modification dates |
-| Priority/changefreq used | Info | Can remove (ignored by Google) |
+- [discovery and coverage reconciliation](../../references/technical-checks.md).
+- [sitemap versus supplied crawl evidence](../../references/dataset-contracts.md).
 
-## Mode 2: Generate New Sitemap
+## Workflow
 
-### Process
-1. Ask for business type (or auto-detect from existing site)
-2. Load industry template from `../seo-plan/assets/` directory
-3. Interactive structure planning with user
-4. Apply quality gates:
-   - ⚠️ WARNING at 30+ location pages (require 60%+ unique content)
-   - 🛑 HARD STOP at 50+ location pages (require justification)
-5. Generate valid XML output
-6. Split at 50k URLs with sitemap index
-7. Generate STRUCTURE.md documentation
+1. Discover sitemap candidates from observed robots Sitemap declarations, linked indexes and common paths when browsing can inspect them. A declaration alone is not proof of a working sitemap.
+2. Use ../../scripts/validate_sitemap.py when a supplied XML file and Python are available. Record index children that were not fetched.
+3. Check protocol namespace, absolute locations, exact duplicates, date syntax, the 50,000-entry and 50 MiB uncompressed limits. Treat priority/changefreq as ignored hints for Google.
+4. Join entries with separately measured status, canonical and index-control data. XML by itself cannot establish that entries return 200 or are indexable.
+5. Use lastmod only for real significant content changes. Do not refresh every URL date to the current day without evidence.
+6. Generate XML from known intended URLs, escaping values and splitting at protocol limits. Keep coverage gaps explicit rather than inventing site URLs.
 
-### Safe Programmatic Pages (OK at scale)
-✅ Integration pages (with real setup docs)
-✅ Template/tool pages (with downloadable content)
-✅ Glossary pages (200+ word definitions)
-✅ Product pages (unique specs, reviews)
-✅ User profile pages (user-generated content)
+## Deliverable
 
-### Penalty Risk (avoid at scale)
-❌ Location pages with only city name swapped
-❌ "Best [tool] for [industry]" without industry-specific value
-❌ "[Competitor] alternative" without real comparison data
-❌ AI-generated pages without human review and unique value
+A sitemap findings report or generated sitemap/index files with URL count, validation scope and a list of untested destinations.
 
-## Sitemap Format
+## Boundary
 
-### Standard Sitemap
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://example.com/page</loc>
-    <lastmod>2026-02-07</lastmod>
-  </url>
-</urlset>
-```
+Cross-host sitemap arrangements can be valid when authorized; investigate their setup. Extension-specific image/video/news requirements need their own current checks.
 
-### Sitemap Index (for >50k URLs)
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <sitemap>
-    <loc>https://example.com/sitemap-pages.xml</loc>
-    <lastmod>2026-02-07</lastmod>
-  </sitemap>
-  <sitemap>
-    <loc>https://example.com/sitemap-posts.xml</loc>
-    <lastmod>2026-02-07</lastmod>
-  </sitemap>
-</sitemapindex>
-```
-
-## Error Handling
-
-- **URL unreachable**: Report the HTTP status code and suggest checking if the site is live
-- **No sitemap found**: Check common locations (/sitemap.xml, /sitemap_index.xml, robots.txt reference) before reporting "not found"
-- **Invalid XML format**: Report specific parsing errors with line numbers
-- **Rate limiting detected**: Back off and report partial results with a note about retry timing
-
-## Output
-
-### For Analysis
-- `VALIDATION-REPORT.md`: analysis results
-- Issues list with severity
-- Recommendations
-
-### For Generation
-- `sitemap.xml` (or split files with index)
-- `STRUCTURE.md`: site architecture documentation
-- URL count and organization summary
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-sitemap workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-sitemap/SKILL.md).

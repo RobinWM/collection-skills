@@ -1,240 +1,57 @@
 ---
 name: seo-competitor-pages
-description: >
-  Generate SEO-optimized competitor comparison and alternatives pages. Covers
-  "X vs Y" layouts, "alternatives to X" pages, feature matrices, schema markup,
-  and conversion optimization. Use when user says "comparison page", "vs page",
-  "alternatives page", "competitor comparison", "X vs Y", "versus",
-  "compare competitors", or "alternative to".
-user-invokable: true
-argument-hint: "[url or generate] [competitor]"
+description: "Research and draft fair comparison or alternatives pages with verifiable product facts. Use for competitor comparison page requests."
 license: MIT
-metadata:
-  author: AgriciDaniel
-  version: "1.9.6"
-  category: seo
 ---
 
-# Competitor Comparison & Alternatives Pages
-## Shared Data Cache
+# Comparison pages
 
-**Step 0 -- Check shared data cache:**
+## Input
 
-Before gathering, check `.seo-cache/` for reusable context from related SEO skills.
-Reference: `../seo/references/shared-data-cache.md` for schemas and dependency map.
+The products, intended audience, comparison criteria and known first-party evidence.
 
-Check these cache files when present:
-- `.seo-cache/site-meta.json` for domain, business type, industry, and crawl context
-- `.seo-cache/audit-scores.json` for prior full-audit priorities
-- `.seo-cache/pages/{url-slug}/page-analysis.json` for page-level context when a URL is provided
+## Evidence and runtime
 
-- If found: parse and use clearly valid fields (note "Using cached [X] from [date]")
-- If missing, corrupt, or irrelevant: continue with fresh evidence
-- If the user says "refresh" or "re-run": ignore cache reads and overwrite on write
+If a skill-resource reader fails to open a linked supporting file, try the
+available file or execution tool using the installed plugin root returned by
+the host or resolved from this skill's location. Do not hardcode a home folder,
+version, or working directory. Distinguish a failed reader call from an absent
+file, and files actually attempted from files not attempted. Report a resource
+as unavailable only after the supported access paths have failed. If no file
+or execution access is available, continue within the evidence you can read
+and state that limit.
 
-Create high-converting comparison and alternatives pages that target
-competitive intent keywords with accurate, structured content.
+Read [the operating contract](../../references/operating-contract.md) when this
+workflow is selected. Use [runtime and data paths](../../references/runtime-and-data.md)
+when choosing a tool or handling missing data. Recheck relevant
+[search facts and primary sources](../../references/current-search-facts.md)
+before date-sensitive claims. For a quantitative diagnostic, read
+[scoring](../../references/scoring.md); unavailable categories stay unknown.
 
-## Page Types
+## Supporting resources
 
-### 1. "X vs Y" Comparison Pages
-- Direct head-to-head comparison between two products/services
-- Balanced feature-by-feature analysis
-- Clear verdict or recommendation with justification
-- Target keyword: `[Product A] vs [Product B]`
+Read only the resources needed for the selected part of this task:
 
-### 2. "Alternatives to X" Pages
-- List of alternatives to a specific product/service
-- Each alternative with brief summary, pros/cons, best-for use case
-- Target keyword: `[Product] alternatives`, `best alternatives to [Product]`
+- [comparison structure](../../references/page-type-briefs.md).
+- [decision criteria](../../references/sxo-method.md).
+- [fact and proof requirements](../../references/content-review.md).
 
-### 3. "Best [Category] Tools" Roundup Pages
-- Curated list of top tools/services in a category
-- Ranking criteria clearly stated
-- Target keyword: `best [category] tools [year]`, `top [category] software`
+## Workflow
 
-### 4. Comparison Table Pages
-- Feature matrix with multiple products in columns
-- Sortable/filterable if interactive
-- Target keyword: `[category] comparison`, `[category] comparison chart`
+1. Choose the comparison intent: direct versus, alternatives or a category shortlist. Specify the user decision the page should support.
+   If competitors are unnamed or current sources are unavailable, deliver a provisional comparison against a known category/manual alternative, with explicit missing facts and a research plan. Use the [content-brief worksheet](../../assets/content-brief.md), including its dated fact ledger. Do not invent a competitor.
+2. Open current official sources for factual features, limitations and prices. Record date and scope; unknown is not the same as unsupported or absent.
+3. Compare equivalent plans and actual user needs. Distinguish facts, tested observations and editorial judgments, and acknowledge competitor strengths.
+4. Draft a transparent feature matrix, decision criteria, suitable use cases, limitations and a truthful next action.
+5. Never invent ratings, testimonials, trials, discounts, capabilities or benchmarks. Structured data must match the visible page and current eligibility.
+6. Supply metadata/internal links grounded in known site structure and a refresh list for volatile claims.
 
-## Comparison Table Generation
+## Deliverable
 
-### Feature Matrix Layout
-```
-| Feature          | Your Product | Competitor A | Competitor B |
-|------------------|:------------:|:------------:|:------------:|
-| Feature 1        | ✅           | ✅           | ❌           |
-| Feature 2        | ✅           | ⚠️ Partial   | ✅           |
-| Feature 3        | ✅           | ❌           | ❌           |
-| Pricing (from)   | $X/mo        | $Y/mo        | $Z/mo        |
-| Free Tier        | ✅           | ❌           | ✅           |
-```
+A sourced comparison brief, matrix or requested draft with a fact ledger and outstanding checks.
 
-### Data Accuracy Requirements
-- All feature claims must be verifiable from public sources
-- Pricing must be current (include "as of [date]" note)
-- Update frequency: review quarterly or when competitors ship major changes
-- Link to source for each competitor data point where possible
+## Boundary
 
-## Schema Markup Recommendations
+Do not claim direct tests were run when only documentation was inspected. Do not misrepresent affiliation or fabricate competitor weaknesses.
 
-### Product Schema with AggregateRating
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "[Product Name]",
-  "description": "[Product Description]",
-  "brand": {
-    "@type": "Brand",
-    "name": "[Brand Name]"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "[Rating]",
-    "reviewCount": "[Count]",
-    "bestRating": "5",
-    "worstRating": "1"
-  }
-}
-```
-
-### SoftwareApplication (for software comparisons)
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "[Software Name]",
-  "applicationCategory": "[Category]",
-  "operatingSystem": "[OS]",
-  "offers": {
-    "@type": "Offer",
-    "price": "[Price]",
-    "priceCurrency": "USD"
-  }
-}
-```
-
-### ItemList (for roundup pages)
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Best [Category] Tools [Year]",
-  "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": "[Count]",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "[Product Name]",
-      "url": "[Product URL]"
-    }
-  ]
-}
-```
-
-## Keyword Targeting
-
-### Comparison Intent Patterns
-| Pattern | Example | Search Volume Signal |
-|---------|---------|---------------------|
-| `[A] vs [B]` | "Slack vs Teams" | High |
-| `[A] alternative` | "Figma alternatives" | High |
-| `[A] alternatives [year]` | "Notion alternatives 2026" | High |
-| `best [category] tools` | "best project management tools" | High |
-| `[A] vs [B] for [use case]` | "AWS vs Azure for startups" | Medium |
-| `[A] review [year]` | "Monday.com review 2026" | Medium |
-| `[A] vs [B] pricing` | "HubSpot vs Salesforce pricing" | Medium |
-| `is [A] better than [B]` | "is Notion better than Confluence" | Medium |
-
-### Title Tag Formulas
-- X vs Y: `[A] vs [B]: [Key Differentiator] ([Year])`
-- Alternatives: `[N] Best [A] Alternatives in [Year] (Free & Paid)`
-- Roundup: `[N] Best [Category] Tools in [Year], Compared & Ranked`
-
-### H1 Patterns
-- Match title tag intent
-- Include primary keyword naturally
-- Keep under 70 characters
-
-## Conversion-Optimized Layouts
-
-### CTA Placement
-- **Above fold**: Brief comparison summary with primary CTA
-- **After comparison table**: "Try [Your Product] free" CTA
-- **Bottom of page**: Final recommendation with CTA
-- Avoid aggressive CTAs in competitor description sections (reduces trust)
-
-### Social Proof Sections
-- Customer testimonials relevant to comparison criteria
-- G2/Capterra/TrustPilot ratings (with source links)
-- Case studies showing migration from competitor
-- "Switched from [Competitor]" stories
-
-### Pricing Highlights
-- Clear pricing comparison table
-- Highlight value advantages (not just lowest price)
-- Include hidden costs (setup fees, per-user pricing, overage charges)
-- Link to full pricing page
-
-### Trust Signals
-- "Last updated [date]" timestamp
-- Author with relevant expertise
-- Methodology disclosure (how comparisons were conducted)
-- Disclosure of own product affiliation
-
-## Fairness Guidelines
-
-- **Accuracy**: All competitor information must be verifiable from public sources
-- **No defamation**: Never make false or misleading claims about competitors
-- **Cite sources**: Link to competitor websites, review sites, or documentation
-- **Timely updates**: Review and update when competitors release major changes
-- **Disclose affiliation**: Clearly state which product is yours
-- **Balanced presentation**: Acknowledge competitor strengths honestly
-- **Pricing accuracy**: Include "as of [date]" disclaimers on all pricing data
-- **Feature verification**: Test competitor features where possible, cite documentation otherwise
-
-## Internal Linking
-
-- Link to your own product/service pages from comparison sections
-- Cross-link between related comparison pages (e.g., "A vs B" links to "A vs C")
-- Link to feature-specific pages when discussing individual features
-- Breadcrumb: Home > Comparisons > [This Page]
-- Related comparisons section at bottom of page
-- Link to case studies and testimonials mentioned in the comparison
-
-## Output
-
-### Comparison Page Template
-- `COMPARISON-PAGE.md`: Ready-to-implement page structure with sections
-- Feature matrix table
-- Content outline with word count targets (minimum 1,500 words)
-
-### Schema Markup
-- `comparison-schema.json`: Product/SoftwareApplication/ItemList JSON-LD
-
-### Keyword Strategy
-- Primary and secondary keywords
-- Related long-tail opportunities
-- Content gaps vs existing competitor pages
-
-### Recommendations
-- Content improvements for existing comparison pages
-- New comparison page opportunities
-- Schema markup additions
-- Conversion optimization suggestions
-
-## Error Handling
-
-| Scenario | Action |
-|----------|--------|
-| Competitor URL unreachable | Report which competitor URLs failed. Proceed with available data and note gaps in the comparison. |
-| Insufficient competitor data (pricing, features unavailable) | Flag missing data points clearly. Use "Not publicly available" in comparison tables rather than guessing. |
-| No product/service overlap found | Report that the products serve different markets. Suggest alternative competitors that share feature overlap, or pivot to a category roundup format. |
-
-## Write to shared data cache
-
-After completing all work, write a concise JSON summary to `.seo-cache/` when the workflow produced durable findings.
-Use the schemas and naming rules in `../seo/references/shared-data-cache.md`; include at least `cache_type`, `analyzed_at`, source URL/domain, key findings, issues, recommendations, and tool limitations. Add `.seo-cache/` to `.gitignore` if it is missing.
+Adapted from the public [Claude SEO seo-competitor-pages workflow](https://github.com/AgriciDaniel/claude-seo/blob/4b99de2f7de7e7d5247042e5fb5b4ea9368ef734/skills/seo-competitor-pages/SKILL.md).
