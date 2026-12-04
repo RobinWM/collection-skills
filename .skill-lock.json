@@ -64,6 +64,15 @@
       "installedAt": "2026-04-05T13:54:55.724Z",
       "updatedAt": "2026-08-17T09:02:19.885Z"
     },
+    "code-review-skill": {
+      "source": "awesome-skills/code-review-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/awesome-skills/code-review-skill.git",
+      "skillPath": "SKILL.md",
+      "skillFolderHash": "74e73b620eb074aa979ced0dcbcd4064210bd066",
+      "installedAt": "2026-12-04T06:15:51.543Z",
+      "updatedAt": "2026-12-04T06:15:51.543Z"
+    },
     "dirs-submit": {
       "source": "RobinWM/ship-skills",
       "sourceType": "github",
@@ -90,15 +99,6 @@
       "skillFolderHash": "7c886b39720f07b1d6a6f5834aee41356a316e5d",
       "installedAt": "2026-09-28T03:43:32.256Z",
       "updatedAt": "2026-12-03T01:59:48.496Z"
-    },
-    "gog": {
-      "source": "steipete/clawdis",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/steipete/clawdis.git",
-      "skillPath": "skills/gog/SKILL.md",
-      "skillFolderHash": "028cf9bdb1a976254b06ff27daed63b56bcb3dde",
-      "installedAt": "2026-04-03T14:48:30.176Z",
-      "updatedAt": "2026-09-28T03:21:23.925Z"
     },
     "humanizer": {
       "source": "blader/humanizer",

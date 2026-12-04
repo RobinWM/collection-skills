@@ -28,12 +28,14 @@
 
 | 技能 | 说明 |
 | --- | --- |
-| `claude-dashboard` | 用 CSV、TSV 或 JSON 做本地数据看板，每项数字可追溯来源，在内置编辑器里打开 |
-| `claude-design` | 以 Design canvas 格式做多画板设计稿，可并排查看、改文案和微调 |
-| `claude-design-system` | 维护本地设计系统：tokens、品牌手册、组件预览、字体和资产 |
-| `claude-slides` | 做可编辑幻灯片，支持演示、改字、拖拽，并导出 PDF、HTML 或 PPTX |
 | `impeccable` | 设计、审查和打磨前端界面，覆盖层级、排版、色彩、动效、可访问性和响应式 |
 | `vercel-react-best-practices` | React 与 Next.js 性能实践，用于编写、审查和重构组件、数据请求与打包 |
+
+### 代码审查
+
+| 技能 | 说明 |
+| --- | --- |
+| `code-review-skill` | 覆盖 20+ 语言与框架的代码审查指南，含架构、性能、安全和常见 bug 检查 |
 
 ### 浏览器
 
@@ -47,5 +49,4 @@
 | --- | --- |
 | `dirs-submit` | `ship` CLI，封装 aidirs.org 和 backlinkdirs.com 的登录、预览、提交与自更新 |
 | `domain-handler` | 用 Spaceship API 查询或注册域名，并把域名接入 Cloudflare |
-| `gog` | Google Workspace CLI，覆盖 Gmail、Calendar、Drive、Contacts、Sheets 和 Docs |
 | `mkfast-env-init` | 初始化 mkfast-template 及其 fork 的环境变量 |
