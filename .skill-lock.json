@@ -64,6 +64,16 @@
       "installedAt": "2026-04-05T13:54:55.724Z",
       "updatedAt": "2026-08-17T09:02:19.885Z"
     },
+    "code-review": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/engineering/code-review/SKILL.md",
+      "skillFolderHash": "6d6cf9478ad19b95ad74071570d8298edc748fcc",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-12-07T08:23:34.793Z",
+      "updatedAt": "2026-12-07T08:23:34.793Z"
+    },
     "code-review-skill": {
       "source": "awesome-skills/code-review-skill",
       "sourceType": "github",
@@ -127,6 +137,42 @@
       "skillFolderHash": "a23b2dea68c1f2a671c0e985aa946fb3fe8d55f4",
       "installedAt": "2026-05-26T09:52:09.024Z",
       "updatedAt": "2026-08-17T09:08:49.699Z"
+    },
+    "tanstack-integration-best-practices": {
+      "source": "DeckardGer/tanstack-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeckardGer/tanstack-agent-skills.git",
+      "skillPath": "skills/tanstack-integration/SKILL.md",
+      "skillFolderHash": "b58a61b39334338357c412b20b4d825d69bf293f",
+      "installedAt": "2026-12-08T03:20:56.187Z",
+      "updatedAt": "2026-12-08T03:20:56.187Z"
+    },
+    "tanstack-query-best-practices": {
+      "source": "DeckardGer/tanstack-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeckardGer/tanstack-agent-skills.git",
+      "skillPath": "skills/tanstack-query/SKILL.md",
+      "skillFolderHash": "f6845cb66840f6a712b62a19ca83102f1b12eba2",
+      "installedAt": "2026-12-08T03:20:54.757Z",
+      "updatedAt": "2026-12-08T03:20:54.757Z"
+    },
+    "tanstack-router-best-practices": {
+      "source": "DeckardGer/tanstack-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeckardGer/tanstack-agent-skills.git",
+      "skillPath": "skills/tanstack-router/SKILL.md",
+      "skillFolderHash": "d755c19a627159a8dcc6e76ef8ba41da8a8d2398",
+      "installedAt": "2026-12-08T03:20:55.684Z",
+      "updatedAt": "2026-12-08T03:20:55.684Z"
+    },
+    "tanstack-start-best-practices": {
+      "source": "DeckardGer/tanstack-agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/DeckardGer/tanstack-agent-skills.git",
+      "skillPath": "skills/tanstack-start/SKILL.md",
+      "skillFolderHash": "4e22c7dfc46301618d9529f9240d32b6d7b2f840",
+      "installedAt": "2026-12-08T03:20:55.242Z",
+      "updatedAt": "2026-12-08T03:20:55.242Z"
     },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",

@@ -35,7 +35,17 @@
 
 | 技能 | 说明 |
 | --- | --- |
+| `code-review` | 从指定基点（commit、分支、tag）出发，按「规范」和「需求」两条轴并行审查改动 |
 | `code-review-skill` | 覆盖 20+ 语言与框架的代码审查指南，含架构、性能、安全和常见 bug 检查 |
+
+### TanStack 开发
+
+| 技能 | 说明 |
+| --- | --- |
+| `tanstack-integration-best-practices` | Query、Router、Start 三者的集成实践，含全栈数据流、SSR 与缓存协同 |
+| `tanstack-query-best-practices` | TanStack Query（React Query）数据获取、缓存、变更与服务端状态管理实践 |
+| `tanstack-router-best-practices` | TanStack Router 的类型安全路由、数据加载、搜索参数与导航实践 |
+| `tanstack-start-best-practices` | TanStack Start 全栈实践，覆盖 server functions、中间件、SSR、认证与部署 |
 
 ### 浏览器
 
