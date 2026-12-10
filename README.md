@@ -47,6 +47,40 @@
 | `tanstack-router-best-practices` | TanStack Router 的类型安全路由、数据加载、搜索参数与导航实践 |
 | `tanstack-start-best-practices` | TanStack Start 全栈实践，覆盖 server functions、中间件、SSR、认证与部署 |
 
+### 工程规划与设计
+
+| 技能 | 说明 |
+| --- | --- |
+| `ask-matt` | 按当前情境路由到本仓库合适的技能或流程 |
+| `codebase-design` | 深模块设计词汇：接口、接缝、可测试性与 AI 可导航性 |
+| `domain-modeling` | 建立并打磨领域模型，维护 GLOSSARY.md 和 ADR |
+| `grilling` | 对计划、决策或想法做连续追问式压力测试 |
+| `grill-me` | 通过连续追问打磨计划或设计 |
+| `grill-with-docs` | 连续追问打磨设计，同时产出 ADR 和术语表 |
+| `improve-codebase-architecture` | 扫描代码库中的深模块机会，生成 HTML 报告并逐项讨论 |
+| `prototype` | 搭一次性原型验证设计问题，如状态模型或界面 |
+| `research` | 基于高可信一手资料调研，把结论写成 Markdown 存入仓库 |
+
+### 工程流程
+
+| 技能 | 说明 |
+| --- | --- |
+| `setup-matt-pocock-skills` | 首次使用前配置仓库的 issue tracker、triage 标签和领域文档结构 |
+| `to-spec` | 把当前对话整理成 spec 并发布到项目 issue tracker |
+| `to-tickets` | 把计划或 spec 拆成带阻塞关系的 tracer-bullet 工单并发布 |
+| `triage` | 按状态机处理 issue 和外部 PR：分类、验证、追问，并写 agent-ready brief |
+| `wayfinder` | 把超出单次会话的大块工作规划成决策地图，逐个解决 |
+| `handoff` | 把当前对话压缩成交接文档，供其他 agent 接手 |
+| `wizard` | 生成交互式 bash 向导，带人完成只有人能做的步骤 |
+
+### 开发与调试
+
+| 技能 | 说明 |
+| --- | --- |
+| `tdd` | 测试驱动开发，按 red-green-refactor 构建功能或修 bug |
+| `diagnosing-bugs` | 难 bug 和性能回归的诊断循环 |
+| `teach` | 在工作区内教授新的技能或概念 |
+
 ### 浏览器
 
 | 技能 | 说明 |
