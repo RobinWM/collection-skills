@@ -68,10 +68,22 @@
 | `setup-matt-pocock-skills` | 首次使用前配置仓库的 issue tracker、triage 标签和领域文档结构 |
 | `to-spec` | 把当前对话整理成 spec 并发布到项目 issue tracker |
 | `to-tickets` | 把计划或 spec 拆成带阻塞关系的 tracer-bullet 工单并发布 |
+| `implement` | 按 spec 或工单实现功能 |
+| `implement-spec` | 把 /to-spec 和 /to-tickets 的产出落地成代码 |
 | `triage` | 按状态机处理 issue 和外部 PR：分类、验证、追问，并写 agent-ready brief |
 | `wayfinder` | 把超出单次会话的大块工作规划成决策地图，逐个解决 |
 | `handoff` | 把当前对话压缩成交接文档，供其他 agent 接手 |
 | `wizard` | 生成交互式 bash 向导，带人完成只有人能做的步骤 |
+| `pr` | 撰写 PR 描述 |
+| `retro` | 对一次编码会话做回顾 |
+
+### 文档与沟通
+
+| 技能 | 说明 |
+| --- | --- |
+| `to-questionnaire` | 把无法独立决定的问题转成问卷，交给他人填写 |
+| `wait-what` | 当上条消息没被理解时，换种方式重新讲一遍 |
+| `writing-for-agents` | 编写面向 agent 的文档，如技能、AGENTS.md、CLAUDE.md |
 
 ### 开发与调试
 
