@@ -146,9 +146,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/citrolabs/ego-lite.git",
       "skillPath": "skills/ego-browser/SKILL.md",
-      "skillFolderHash": "7c886b39720f07b1d6a6f5834aee41356a316e5d",
+      "skillFolderHash": "cb90c1900b94fcd0b7d76d87714707699d4d9663",
       "installedAt": "2026-09-28T03:43:32.256Z",
-      "updatedAt": "2026-12-03T01:59:48.496Z"
+      "updatedAt": "2026-12-18T06:24:02.711Z"
     },
     "grill-me": {
       "source": "mattpocock/skills",
@@ -253,10 +253,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "c85acd4903824897834415e21a54643ca9b9c4c9",
+      "skillFolderHash": "0b4c5caae7759a359178e2958ee89643864ab5c1",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-12-10T01:15:47.559Z",
-      "updatedAt": "2026-12-16T02:28:01.823Z"
+      "updatedAt": "2026-12-18T06:17:49.926Z"
     },
     "tanstack-integration-best-practices": {
       "source": "DeckardGer/tanstack-agent-skills",
@@ -358,10 +358,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wayfinder/SKILL.md",
-      "skillFolderHash": "1ff04a2f61432554ac7cac676c0b01e682474dd6",
+      "skillFolderHash": "d1a09107256c675ba10ad0947ca14f348e68accd",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-12-10T01:16:03.788Z",
-      "updatedAt": "2026-12-16T02:28:44.146Z"
+      "updatedAt": "2026-12-18T06:17:53.256Z"
     },
     "wizard": {
       "source": "mattpocock/skills",
