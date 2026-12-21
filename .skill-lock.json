@@ -195,10 +195,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/blader/humanizer.git",
       "skillPath": "SKILL.md",
-      "skillFolderHash": "795deba46f47cf02d0fa43def2da6db616ec78b1",
+      "skillFolderHash": "e10d48c129d048e29817c79ff46e0f28863ac934",
       "pluginName": "humanizer",
       "installedAt": "2026-04-23T08:47:02.533Z",
-      "updatedAt": "2026-12-16T02:27:33.670Z"
+      "updatedAt": "2026-12-21T07:29:54.789Z"
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
@@ -253,10 +253,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "0b4c5caae7759a359178e2958ee89643864ab5c1",
+      "skillFolderHash": "6127a96e3b4cb8bdb3a5f088d3a549c20863c3e0",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-12-10T01:15:47.559Z",
-      "updatedAt": "2026-12-18T06:17:49.926Z"
+      "updatedAt": "2026-12-21T07:30:20.245Z"
     },
     "tanstack-integration-best-practices": {
       "source": "DeckardGer/tanstack-agent-skills",
@@ -368,10 +368,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/wizard/SKILL.md",
-      "skillFolderHash": "937925e7d23471881ab9cdd0c04cc61af9c36a4d",
+      "skillFolderHash": "911dd23e736b0e9446790281d29c69e4413c7113",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-12-10T01:16:07.981Z",
-      "updatedAt": "2026-12-11T03:33:59.147Z"
+      "updatedAt": "2026-12-21T07:30:26.635Z"
     },
     "implement": {
       "source": "mattpocock/skills",
